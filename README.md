@@ -1,101 +1,77 @@
-# OliviaR13
-
 <p align="center">
-  <strong>Independent Developer · Open Source Enthusiast</strong>
-  <br>
-  Building useful tools and thoughtful experiences.
+  <img src="https://raw.githubusercontent.com/OliviaR13/OliviaR13/main/assets/profile-header.svg" alt="OliviaR13 — Independent Developer" width="100%" />
 </p>
 
 <p align="center">
-  <a href="https://github.com/OliviaR13">
-    <img src="https://img.shields.io/badge/GitHub-OliviaR13-181717?style=flat-square&logo=github" alt="GitHub" />
-  </a>
-  <a href="https://olivia-loon-box.pages.dev">
-    <img src="https://img.shields.io/badge/MyLoon-Live%20Project-0F7F69?style=flat-square&logo=cloudflarepages&logoColor=white" alt="MyLoon" />
-  </a>
+  <a href="https://github.com/OliviaR13"><img src="https://img.shields.io/badge/GitHub-OliviaR13-202923?style=flat-square&logo=github&logoColor=white" alt="GitHub" /></a>
+  <a href="https://olivia-loon-box.pages.dev"><img src="https://img.shields.io/badge/MyLoon-Live-0F7F69?style=flat-square&logo=cloudflarepages&logoColor=white" alt="MyLoon live" /></a>
+  <img src="https://img.shields.io/badge/Focus-Apple%20Ecosystem-263B32?style=flat-square" alt="Apple ecosystem" />
+  <img src="https://img.shields.io/badge/Building-Open%20Source-263B32?style=flat-square" alt="Open source" />
+</p>
+
+<p align="center">
+  <strong>Independent developer exploring the intersection of software, product design, and everyday technology.</strong>
+  <br />
+  I build practical tools, thoughtful interfaces, and small experiments that make digital workflows feel better.
 </p>
 
 ---
 
-## About
-
-I enjoy exploring the intersection of software, design, and everyday technology.
-
-My work focuses on building practical tools, refining user experiences, and experimenting with modern web technologies — from native iOS apps and proxy tooling to design engineering and AI-assisted workflows.
-
-## Featured Projects
+## Selected work
 
 <table>
   <tr>
     <td width="50%" valign="top">
+      <p><strong>01 / PRODUCT · WEB</strong></p>
       <h3>MyLoon</h3>
-      <p>A Loon plugin discovery platform designed to make browsing, searching, and installing plugins effortless.</p>
-      <p>
-        <a href="https://github.com/OliviaR13/MyLoon">Repository ↗</a>
-        ·
-        <a href="https://olivia-loon-box.pages.dev">Live Demo ↗</a>
-        ·
-        <img src="https://img.shields.io/github/stars/OliviaR13/MyLoon?style=flat-square&label=Stars" alt="MyLoon stars" />
-      </p>
-      <p><code>JavaScript</code> <code>Cloudflare Pages</code> <code>Web Design</code></p>
+      <p>A curated Loon plugin discovery platform. Browse, search, save, and install plugins through a clean web experience.</p>
+      <p><a href="https://olivia-loon-box.pages.dev"><strong>Open live site ↗</strong></a> &nbsp;·&nbsp; <a href="https://github.com/OliviaR13/MyLoon">Source code</a></p>
+      <p><code>JavaScript</code> <code>Cloudflare</code> <code>Web Platform</code></p>
     </td>
     <td width="50%" valign="top">
+      <p><strong>02 / APP · APPLE ECOSYSTEM</strong></p>
       <h3>ApplePickupTracker</h3>
-      <p>An iOS app that tracks Apple Store pickup orders — parsing order emails locally on-device and surfacing status through Live Activities and the Dynamic Island.</p>
-      <p>
-        <a href="https://github.com/OliviaR13/ApplePickupTracker">Repository ↗</a>
-        ·
-        <a href="https://github.com/OliviaR13/ApplePickupTracker/releases">Releases ↗</a>
-        ·
-        <img src="https://img.shields.io/github/stars/OliviaR13/ApplePickupTracker?style=flat-square&label=Stars" alt="ApplePickupTracker stars" />
-      </p>
-      <p><code>Swift</code> <code>SwiftUI</code> <code>iOS</code> <code>Live Activity</code></p>
+      <p>An iOS companion for Apple Store pickup orders, bringing order updates into a native experience with system-level integrations.</p>
+      <p><a href="https://github.com/OliviaR13/ApplePickupTracker"><strong>Explore repository ↗</strong></a> &nbsp;·&nbsp; <a href="https://github.com/OliviaR13/ApplePickupTracker/releases">Releases</a></p>
+      <p><code>Swift</code> <code>SwiftUI</code> <code>iOS</code></p>
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
+      <p><strong>03 / COMPONENTS · FRONTEND</strong></p>
       <h3>react-micro-interactions</h3>
-      <p>47 polished React micro-interaction components, collected and refined for delightful product details.</p>
-      <p>
-        <a href="https://github.com/OliviaR13/react-micro-interactions">Repository ↗</a>
-        ·
-        <img src="https://img.shields.io/github/stars/OliviaR13/react-micro-interactions?style=flat-square&label=Stars" alt="react-micro-interactions stars" />
-      </p>
-      <p><code>TypeScript</code> <code>React</code> <code>Framer Motion</code> <code>UI Components</code></p>
+      <p>A collection of 47 React micro-interaction components focused on the small details that make interfaces feel responsive and alive.</p>
+      <p><a href="https://github.com/OliviaR13/react-micro-interactions"><strong>Explore repository ↗</strong></a></p>
+      <p><code>React</code> <code>TypeScript</code> <code>Framer Motion</code></p>
     </td>
     <td width="50%" valign="top">
+      <p><strong>04 / AI · DESIGN ENGINEERING</strong></p>
       <h3>Claude Skills</h3>
-      <p>A small collection of design-focused Claude Skills — recreating polished interface patterns as reusable agent skills.</p>
-      <p>
-        <a href="https://github.com/OliviaR13/workbuddy-style">workbuddy-style ↗</a>
-        ·
-        <a href="https://github.com/OliviaR13/smooth-plan-switcher">smooth-plan-switcher ↗</a>
-        ·
-        <a href="https://github.com/OliviaR13/ai-mode-glow">ai-mode-glow ↗</a>
-        ·
-        <a href="https://github.com/OliviaR13/impeccable-skill">impeccable-skill ↗</a>
-      </p>
-      <p><code>AI Tooling</code> <code>Design Systems</code> <code>HTML</code> <code>CSS</code></p>
+      <p>Reusable skills and interface experiments that bring considered visual patterns into AI-assisted workflows.</p>
+      <p><a href="https://github.com/OliviaR13/workbuddy-style">workbuddy-style</a> · <a href="https://github.com/OliviaR13/smooth-plan-switcher">smooth-plan-switcher</a><br /><a href="https://github.com/OliviaR13/ai-mode-glow">ai-mode-glow</a> · <a href="https://github.com/OliviaR13/impeccable-skill">impeccable-skill</a></p>
+      <p><code>AI Tooling</code> <code>CSS</code> <code>Design Systems</code></p>
     </td>
   </tr>
 </table>
 
-## Tech & Interests
+## What I work with
 
-- **Development:** TypeScript, JavaScript, React, HTML, CSS, Swift / SwiftUI
-- **Infrastructure:** Cloudflare, GitHub Actions
-- **Tooling:** Loon scripting, automation, AI-assisted development
-- **Interests:** Apple Ecosystem, UI/UX, Design Engineering, Micro-interactions, Open Source
+| Area | Tools & technologies |
+|:--|:--|
+| **Frontend** | JavaScript · TypeScript · React · HTML · CSS |
+| **Apple platforms** | Swift · SwiftUI · iOS |
+| **Infrastructure** | Cloudflare · GitHub Actions |
+| **Interests** | Product design · UI engineering · Automation · AI-assisted development |
 
-## GitHub Statistics
+## GitHub activity
 
 <p align="center">
-  <img height="165" src="https://github-readme-stats.vercel.app/api?username=OliviaR13&show_icons=true&hide_border=true&theme=transparent&rank_icon=github" alt="GitHub statistics" />
-  <img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=OliviaR13&layout=compact&hide_border=true&theme=transparent" alt="Top languages" />
+  <img height="165" src="https://github-readme-stats.vercel.app/api?username=OliviaR13&show_icons=true&hide_border=true&bg_color=00000000&title_color=3FCFA6&icon_color=3FCFA6&text_color=9FB5AA&rank_icon=github" alt="GitHub statistics" />
+  <img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=OliviaR13&layout=compact&hide_border=true&bg_color=00000000&title_color=3FCFA6&text_color=9FB5AA" alt="Top languages" />
 </p>
-
----
 
 <p align="center">
   <sub>Designed with curiosity. Built with intention.</sub>
+  <br />
+  <a href="https://github.com/OliviaR13">github.com/OliviaR13</a>
 </p>
