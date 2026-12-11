@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="360" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#101714"/>
+      <stop offset="1" stop-color="#07110F"/>
+    </linearGradient>
+    <linearGradient id="glow" x1="790" y1="30" x2="1110" y2="330" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#3FCFA6" stop-opacity=".34"/>
+      <stop offset="1" stop-color="#0F7F69" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="grid" width="42" height="42" patternUnits="userSpaceOnUse">
+      <path d="M42 0H0V42" stroke="#A5C9BC" stroke-opacity=".07"/>
+    </pattern>
+    <filter id="blur" x="650" y="-100" width="650" height="560" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="48"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="360" rx="26" fill="url(#bg)"/>
+  <rect width="1200" height="360" rx="26" fill="url(#grid)"/>
+  <ellipse cx="970" cy="180" rx="220" ry="150" fill="url(#glow)" filter="url(#blur)"/>
+  <circle cx="1000" cy="175" r="112" stroke="#3FCFA6" stroke-opacity=".18"/>
+  <circle cx="1000" cy="175" r="78" stroke="#3FCFA6" stroke-opacity=".24"/>
+  <circle cx="1000" cy="175" r="42" fill="#0F7F69" fill-opacity=".16" stroke="#3FCFA6" stroke-opacity=".42"/>
+  <path d="M1000 63V287M888 175H1112" stroke="#3FCFA6" stroke-opacity=".14"/>
+  <circle cx="1000" cy="175" r="5" fill="#3FCFA6"/>
+  <rect x="72" y="68" width="42" height="3" rx="1.5" fill="#3FCFA6"/>
+  <text x="72" y="130" fill="#EAF4EF" font-family="Inter,Arial,sans-serif" font-size="48" font-weight="650" letter-spacing="-1.8">OliviaR13</text>
+  <text x="74" y="174" fill="#B7C9C1" font-family="Inter,Arial,sans-serif" font-size="20" letter-spacing=".4">INDEPENDENT DEVELOPER</text>
+  <text x="74" y="229" fill="#EAF4EF" font-family="Inter,Arial,sans-serif" font-size="24" font-weight="500">Building things for the Apple ecosystem.</text>
+  <text x="74" y="278" fill="#86A99B" font-family="Inter,Arial,sans-serif" font-size="14" letter-spacing="2.2">SOFTWARE · DESIGN · OPEN SOURCE</text>
+  <text x="1128" y="318" text-anchor="end" fill="#86A99B" font-family="Inter,Arial,sans-serif" font-size="12" letter-spacing="2">EST. IN CURIOSITY</text>
+</svg>
