@@ -21,7 +21,7 @@
 
 I enjoy exploring the intersection of software, design, and everyday technology.
 
-My work focuses on building practical tools, refining user experiences, and experimenting with modern web technologies.
+My work focuses on building practical tools, refining user experiences, and experimenting with modern web technologies — from native iOS apps and proxy tooling to design engineering and AI-assisted workflows.
 
 ## Featured Projects
 
@@ -34,23 +34,58 @@ My work focuses on building practical tools, refining user experiences, and expe
         <a href="https://github.com/OliviaR13/MyLoon">Repository ↗</a>
         ·
         <a href="https://olivia-loon-box.pages.dev">Live Demo ↗</a>
+        ·
+        <img src="https://img.shields.io/github/stars/OliviaR13/MyLoon?style=flat-square&label=Stars" alt="MyLoon stars" />
       </p>
       <p><code>JavaScript</code> <code>Cloudflare Pages</code> <code>Web Design</code></p>
     </td>
     <td width="50%" valign="top">
       <h3>ApplePickupTracker</h3>
-      <p>An iOS application for tracking Apple Store pickup orders and organizing order-related information.</p>
-      <p><a href="https://github.com/OliviaR13/ApplePickupTracker">Repository ↗</a></p>
-      <p><code>Swift</code> <code>SwiftUI</code> <code>iOS</code></p>
+      <p>An iOS app that tracks Apple Store pickup orders — parsing order emails locally on-device and surfacing status through Live Activities and the Dynamic Island.</p>
+      <p>
+        <a href="https://github.com/OliviaR13/ApplePickupTracker">Repository ↗</a>
+        ·
+        <a href="https://github.com/OliviaR13/ApplePickupTracker/releases">Releases ↗</a>
+        ·
+        <img src="https://img.shields.io/github/stars/OliviaR13/ApplePickupTracker?style=flat-square&label=Stars" alt="ApplePickupTracker stars" />
+      </p>
+      <p><code>Swift</code> <code>SwiftUI</code> <code>iOS</code> <code>Live Activity</code></p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>react-micro-interactions</h3>
+      <p>47 polished React micro-interaction components, collected and refined for delightful product details.</p>
+      <p>
+        <a href="https://github.com/OliviaR13/react-micro-interactions">Repository ↗</a>
+        ·
+        <img src="https://img.shields.io/github/stars/OliviaR13/react-micro-interactions?style=flat-square&label=Stars" alt="react-micro-interactions stars" />
+      </p>
+      <p><code>TypeScript</code> <code>React</code> <code>Framer Motion</code> <code>UI Components</code></p>
+    </td>
+    <td width="50%" valign="top">
+      <h3>Claude Skills</h3>
+      <p>A small collection of design-focused Claude Skills — recreating polished interface patterns as reusable agent skills.</p>
+      <p>
+        <a href="https://github.com/OliviaR13/workbuddy-style">workbuddy-style ↗</a>
+        ·
+        <a href="https://github.com/OliviaR13/smooth-plan-switcher">smooth-plan-switcher ↗</a>
+        ·
+        <a href="https://github.com/OliviaR13/ai-mode-glow">ai-mode-glow ↗</a>
+        ·
+        <a href="https://github.com/OliviaR13/impeccable-skill">impeccable-skill ↗</a>
+      </p>
+      <p><code>AI Tooling</code> <code>Design Systems</code> <code>HTML</code> <code>CSS</code></p>
     </td>
   </tr>
 </table>
 
 ## Tech & Interests
 
-- **Development:** JavaScript, HTML, CSS, Swift
+- **Development:** TypeScript, JavaScript, React, HTML, CSS, Swift / SwiftUI
 - **Infrastructure:** Cloudflare, GitHub Actions
-- **Interests:** Apple Ecosystem, UI/UX, Automation, Open Source
+- **Tooling:** Loon scripting, automation, AI-assisted development
+- **Interests:** Apple Ecosystem, UI/UX, Design Engineering, Micro-interactions, Open Source
 
 ## GitHub Statistics
 
