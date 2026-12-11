@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="248" viewBox="0 0 860 248" fill="none" role="img" aria-label="OliviaR13 — Independent Developer, Design and Engineering">
+  <defs>
+    <linearGradient id="bg-dark" x1="0" y1="0" x2="860" y2="248" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B1210"/>
+      <stop offset="55%" stop-color="#0D1412"/>
+      <stop offset="100%" stop-color="#091512"/>
+    </linearGradient>
+    <radialGradient id="glow-dark" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(724 152) rotate(135) scale(230 165)">
+      <stop offset="0%" stop-color="#28B894" stop-opacity="0.22"/>
+      <stop offset="55%" stop-color="#0F7F69" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#0B1210" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="orb-dark" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#5CE1BE" stop-opacity="0.95"/>
+      <stop offset="55%" stop-color="#28B894" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#28B894" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid-dark" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#1E332C" stroke-width="0.75" stroke-opacity="0.42"/>
+    </pattern>
+    <linearGradient id="grid-fade-dark" x1="0" y1="0" x2="860" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="white" stop-opacity="0.15"/>
+      <stop offset="50%" stop-color="white" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="white" stop-opacity="0.85"/>
+    </linearGradient>
+    <mask id="grid-mask-dark">
+      <rect width="860" height="248" rx="16" fill="url(#grid-fade-dark)"/>
+    </mask>
+    <clipPath id="clip-dark">
+      <rect x="0.5" y="0.5" width="859" height="247" rx="16"/>
+    </clipPath>
+    <style>
+      .sans { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", "Inter", Helvetica, Arial, sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace; }
+      @keyframes pulse {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.35; }
+      }
+      @keyframes breathe {
+        0%, 100% { opacity: 0.85; transform: scale(1); }
+        50% { opacity: 0.55; transform: scale(1.06); }
+      }
+      .dot-pulse { animation: pulse 2.8s ease-in-out infinite; }
+      .orb-breathe { transform-origin: 724px 152px; animation: breathe 5.5s ease-in-out infinite; }
+    </style>
+  </defs>
+
+  <g clip-path="url(#clip-dark)">
+    <!-- Base & ambient glow -->
+    <rect width="860" height="248" fill="url(#bg-dark)"/>
+    <rect width="860" height="248" fill="url(#grid-dark)" mask="url(#grid-mask-dark)"/>
+    <rect width="860" height="248" fill="url(#glow-dark)"/>
+
+    <!-- Right geometric design-engineering motif (kept cleanly below top hairline) -->
+    <g transform="translate(724, 152)">
+      <circle cx="0" cy="0" r="72" stroke="#28B894" stroke-opacity="0.14" stroke-width="1"/>
+      <circle cx="0" cy="0" r="50" stroke="#28B894" stroke-opacity="0.22" stroke-width="1" stroke-dasharray="3 5"/>
+      <circle cx="0" cy="0" r="28" stroke="#3FCFA6" stroke-opacity="0.34" stroke-width="1"/>
+      <line x1="-84" y1="0" x2="84" y2="0" stroke="#28B894" stroke-opacity="0.16" stroke-width="1"/>
+      <line x1="0" y1="-80" x2="0" y2="80" stroke="#28B894" stroke-opacity="0.16" stroke-width="1"/>
+      <circle cx="36" cy="-36" r="3" fill="#3FCFA6" fill-opacity="0.8"/>
+      <circle cx="-50" cy="0" r="2.5" fill="#3FCFA6" fill-opacity="0.55"/>
+    </g>
+    <circle class="orb-breathe" cx="724" cy="152" r="20" fill="url(#orb-dark)"/>
+    <circle cx="724" cy="152" r="4.2" fill="#7CF0D0"/>
+
+    <!-- Top hairline metadata bar -->
+    <circle class="dot-pulse" cx="44" cy="40" r="4" fill="#3FCFA6"/>
+    <text x="58" y="44" class="mono" font-size="11" font-weight="500" fill="#8FB5A7" letter-spacing="1.4">TOKYO, JAPAN · INDEPENDENT DEVELOPER</text>
+    <text x="816" y="44" text-anchor="end" class="mono" font-size="11" font-weight="500" fill="#5D7D71" letter-spacing="1.2">@OLIVIAR13</text>
+    <line x1="40" y1="60" x2="820" y2="60" stroke="#1C3029" stroke-width="1"/>
+
+    <!-- Main display title -->
+    <text x="40" y="122" class="sans" font-size="44" font-weight="700" fill="#F0F7F4" letter-spacing="-1.2">OliviaR13</text>
+    <rect x="242" y="96" width="102" height="24" rx="12" fill="#132922" stroke="#245243" stroke-width="1"/>
+    <text x="293" y="112" text-anchor="middle" class="mono" font-size="11" font-weight="500" fill="#4FD8B1">soobsessed</text>
+
+    <!-- Editorial subtitle -->
+    <text x="40" y="156" class="sans" font-size="15.5" font-weight="400" fill="#A9C0B7">
+      Exploring the intersection of software, interface craft, and everyday tools.
+    </text>
+
+    <!-- Pill tags -->
+    <g transform="translate(40, 184)">
+      <rect x="0" y="0" width="128" height="28" rx="14" fill="#12231D" stroke="#22453A" stroke-width="1"/>
+      <text x="64" y="18" text-anchor="middle" class="mono" font-size="11" fill="#C7DFD6">Apple Ecosystem</text>
+
+      <rect x="138" y="0" width="120" height="28" rx="14" fill="#12231D" stroke="#22453A" stroke-width="1"/>
+      <text x="198" y="18" text-anchor="middle" class="mono" font-size="11" fill="#C7DFD6">Frontend Craft</text>
+
+      <rect x="268" y="0" width="96" height="28" rx="14" fill="#12231D" stroke="#22453A" stroke-width="1"/>
+      <text x="316" y="18" text-anchor="middle" class="mono" font-size="11" fill="#C7DFD6">Cloudflare</text>
+
+      <rect x="374" y="0" width="114" height="28" rx="14" fill="#102C24" stroke="#28B894" stroke-opacity="0.55" stroke-width="1"/>
+      <text x="431" y="18" text-anchor="middle" class="mono" font-size="11" fill="#5CE1BE">Claude Skills</text>
+    </g>
+  </g>
+
+  <!-- Outer frame -->
+  <rect x="0.5" y="0.5" width="859" height="247" rx="16" stroke="#1E352D" stroke-width="1"/>
+</svg>
