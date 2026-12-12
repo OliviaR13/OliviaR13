@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="280" viewBox="0 0 480 280" fill="none" role="img" aria-labelledby="t d">
+  <title id="t">ApplePickupTracker</title>
+  <desc id="d">An iOS companion for Apple Store pickup orders, bringing order updates into a native experience with system-level integrations.</desc>
+  <style>
+    .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', Helvetica, Arial, sans-serif; }
+    .mono { font-family: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace; }
+    @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .25; } }
+    @keyframes breathe { 0%,100% { opacity: .55; } 50% { opacity: 1; } }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes blink { 0%,49% { opacity: 1; } 50%,100% { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+    .glow { animation: breathe 5s ease-in-out infinite; }
+    .sweep { animation: sweep 4.5s cubic-bezier(.6,0,.4,1) infinite; }
+    @keyframes sweep { from { transform: translateX(-160px); } to { transform: translateX(500px); } }
+  </style>
+  <defs>
+    <clipPath id="frame"><rect width="480" height="280" rx="20"/></clipPath>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(440 20) scale(260 200)">
+      <stop stop-color="#0284C7" stop-opacity=".22"/><stop offset="1" stop-color="#0284C7" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sw" x1="0" y1="0" x2="160" y2="0" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0284C7" stop-opacity="0"/><stop offset=".5" stop-color="#0284C7"/><stop offset="1" stop-color="#0284C7" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#frame)">
+    <rect width="480" height="280" fill="#FFFFFF"/>
+    <rect class="glow" width="480" height="280" fill="url(#glow)"/>
+    <rect class="sweep" y="277" width="160" height="3" fill="url(#sw)"/>
+  </g>
+  <rect x=".5" y=".5" width="479" height="279" rx="19.5" stroke="#DDD9CD"/>
+  <text x="28" y="46" class="mono" font-size="12" letter-spacing="2"><tspan fill="#0284C7" font-weight="700">02</tspan><tspan fill="#4F625C"> / APP · APPLE ECOSYSTEM</tspan></text>
+  <g transform="translate(360 22)">
+      <style>
+        .prog { stroke-dasharray: 80; animation: prog 3.6s ease-in-out infinite; }
+        @keyframes prog { 0% { stroke-dashoffset: 80; } 70%,100% { stroke-dashoffset: 0; } }
+        .stop2 { animation: on 3.6s steps(1) infinite; } .stop3 { animation: on3 3.6s steps(1) infinite; }
+        @keyframes on { 0%,34% { fill: #DDD9CD; } 35%,100% { fill: #0284C7; } }
+        @keyframes on3 { 0%,69% { fill: #DDD9CD; } 70%,100% { fill: #0284C7; } }
+      </style>
+      <path d="M6 38h80" stroke="#DDD9CD" stroke-width="4" stroke-linecap="round"/>
+      <path class="prog" d="M6 38h80" stroke="#0284C7" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="6" cy="38" r="7" fill="#0284C7"/>
+      <circle class="stop2" cx="46" cy="38" r="7" fill="#DDD9CD"/>
+      <circle class="stop3" cx="86" cy="38" r="7" fill="#DDD9CD"/>
+  </g>
+  <text x="26" y="128" class="sans" font-size="30" font-weight="750" letter-spacing="-.8" fill="#0B1412">ApplePickupTracker</text>
+  <text x="28" y="160" class="sans" font-size="14.5" fill="#4F625C">An iOS companion for Apple Store pickup orders, bringing</text>
+  <text x="28" y="181" class="sans" font-size="14.5" fill="#4F625C">order updates into a native experience with system-level</text>
+  <text x="28" y="202" class="sans" font-size="14.5" fill="#4F625C">integrations.</text>
+    <g transform="translate(28 228)"><rect width="58" height="26" rx="13" fill="#0284C7" fill-opacity=".1" stroke="#0284C7" stroke-opacity=".35"/><text x="11" y="17.5" class="mono" font-size="12" fill="#0284C7">Swift</text></g>
+    <g transform="translate(94 228)"><rect width="72.4" height="26" rx="13" fill="#0284C7" fill-opacity=".1" stroke="#0284C7" stroke-opacity=".35"/><text x="11" y="17.5" class="mono" font-size="12" fill="#0284C7">SwiftUI</text></g>
+    <g transform="translate(174.4 228)"><rect width="43.599999999999994" height="26" rx="13" fill="#0284C7" fill-opacity=".1" stroke="#0284C7" stroke-opacity=".35"/><text x="11" y="17.5" class="mono" font-size="12" fill="#0284C7">iOS</text></g>
+</svg>

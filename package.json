@@ -1,0 +1,11 @@
+{
+  "name": "oliviar13-profile",
+  "private": true,
+  "description": "GitHub profile README for @OliviaR13. All SVG assets are generated.",
+  "scripts": {
+    "build": "node scripts/build-assets.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

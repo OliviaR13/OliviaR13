@@ -1,17 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="860" height="64" viewBox="0 0 860 64" fill="none" role="img" aria-label="Designed with curiosity. Built with intention.">
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="150" viewBox="0 0 1000 150" fill="none" role="img" aria-labelledby="t d">
+  <title id="t">Designed with curiosity. Built with intention.</title>
+  <desc id="d">OliviaR13 · Tokyo · Design × Code</desc>
+  <style>
+    .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', Helvetica, Arial, sans-serif; }
+    .mono { font-family: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace; }
+    @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .25; } }
+    @keyframes breathe { 0%,100% { opacity: .55; } 50% { opacity: 1; } }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes blink { 0%,49% { opacity: 1; } 50%,100% { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+    .w0 { animation: w0 9s linear infinite; }
+    @keyframes w0 { to { transform: translateX(-200px); } }
+    .w1 { animation: w1 7s linear infinite; }
+    @keyframes w1 { to { transform: translateX(-160px); } }
+    .w2 { animation: w2 12s linear infinite; }
+    @keyframes w2 { to { transform: translateX(-240px); } }
+  </style>
   <defs>
-    <linearGradient id="line-dark" x1="0" y1="0" x2="860" y2="0" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#1E352D" stop-opacity="0"/>
-      <stop offset="20%" stop-color="#28B894" stop-opacity="0.35"/>
-      <stop offset="50%" stop-color="#3FCFA6" stop-opacity="0.65"/>
-      <stop offset="80%" stop-color="#28B894" stop-opacity="0.35"/>
-      <stop offset="100%" stop-color="#1E352D" stop-opacity="0"/>
-    </linearGradient>
-    <style>
-      .mono { font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace; }
-    </style>
   </defs>
-  <line x1="20" y1="14" x2="840" y2="14" stroke="url(#line-dark)" stroke-width="1"/>
-  <rect x="427" y="11" width="6" height="6" rx="1" transform="rotate(45 430 14)" fill="#3FCFA6"/>
-  <text x="430" y="42" text-anchor="middle" class="mono" font-size="11" fill="#7D9E92" letter-spacing="1.4">DESIGNED WITH CURIOSITY · BUILT WITH INTENTION · TOKYO</text>
+  <g stroke-width="1.6" stroke-linecap="round">
+    <path class="w0" d="M0 40 q50 -14 100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0" stroke="#3FF2C0" stroke-opacity="0.5"/>
+    <path class="w1" d="M0 48 q40 -10 80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0" stroke="#38BDF8" stroke-opacity="0.35"/>
+    <path class="w2" d="M0 56 q60 -8 120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0" stroke="#A78BFA" stroke-opacity="0.3"/>
+  </g>
+  <text x="500" y="108" text-anchor="middle" class="sans" font-size="19" font-weight="600" fill="#ECF7F3">Designed with curiosity. Built with intention.</text>
+  <text x="500" y="134" text-anchor="middle" class="mono" font-size="12" letter-spacing="2" fill="#4E6560">OliviaR13 · Tokyo · Design × Code</text>
 </svg>
