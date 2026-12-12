@@ -1,59 +1,81 @@
 #!/usr/bin/env node
 /**
- * Profile asset generator.
+ * Profile asset generator (Tokyo Metro Line Map & Enamel Station Signage).
  *
- * Every SVG in `assets/` is generated from the theme + content config below,
- * so dark and light variants always stay in sync. Do not edit the SVGs by hand.
+ * Every SVG in `assets/` (excluding `assets/fonts/`) is generated from the
+ * design tokens and content config below so dark and light variants stay
+ * strictly synchronized. Do not edit generated `.svg` files by hand.
  *
  *   node scripts/build-assets.mjs     (or: npm run build)
  *
- * Notes on constraints (GitHub renders these through <img>):
- *   - No external fonts or scripts; only system font stacks.
- *   - CSS keyframe animations are supported; links inside SVGs are not.
- *   - All motion is disabled under `prefers-reduced-motion: reduce`.
+ * Constraints (GitHub renders README SVGs inside <img>):
+ *   - No external font URLs or JavaScript; WOFF2 latin fonts from `assets/fonts/`
+ *     are embedded as base64 @font-face rules with CJK system fallbacks.
+ *   - Links live in README.md outside <img>.
+ *   - Only the primary Olivia Line route map carries orchestrated motion, and
+ *     `@media (prefers-reduced-motion: reduce)` disables all animation.
  */
-import { mkdir, rm, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = join(ROOT, 'assets');
+const FONTS_DIR = join(OUT, 'fonts');
 
 /* ------------------------------------------------------------------ */
 /* Design tokens                                                       */
 /* ------------------------------------------------------------------ */
 
-const SANS = `-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', Helvetica, Arial, sans-serif`;
-const MONO = `ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace`;
+const SANS = `'Schibsted Grotesk', 'Hiragino Kaku Gothic ProN', 'Noto Sans CJK JP', 'Noto Sans JP', 'Helvetica Neue', Arial, sans-serif`;
+const MONO = `'JetBrains Mono', ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace`;
 
 const THEMES = {
   dark: {
-    bg: '#05080A',
-    bg2: '#0A1214',
-    panel: '#0B1315',
-    line: '#1B2B2D',
-    text: '#ECF7F3',
-    muted: '#93ABA4',
-    faint: '#4E6560',
-    grid: '#1A3A33',
-    a1: '#3FF2C0', // mint
-    a2: '#38BDF8', // sky
-    a3: '#A78BFA', // violet
-    glow: 0.55,
+    ground: '#14181D',
+    surface: '#1C2229',
+    surfaceAlt: '#232A33',
+    ink: '#F4F5F0',
+    muted: '#B4BEC8',
+    faint: '#8C98A4',
+    rule: '#2E3742',
+    trackBg: '#2A333D',
+    railCore: '#14181D',
+    lines: {
+      emerald: '#19B885',
+      cobalt: '#3898EC',
+      violet: '#9D7AF2',
+      vermilion: '#F06A47',
+    },
+    tints: {
+      emerald: '#162D27',
+      cobalt: '#162839',
+      violet: '#23203A',
+      vermilion: '#33201B',
+    },
   },
   light: {
-    bg: '#F7F5EF',
-    bg2: '#EEEBE2',
-    panel: '#FFFFFF',
-    line: '#DDD9CD',
-    text: '#0B1412',
-    muted: '#4F625C',
-    faint: '#A0AAA4',
-    grid: '#CFCABB',
-    a1: '#0A9E78',
-    a2: '#0284C7',
-    a3: '#6D4AE0',
-    glow: 0.3,
+    ground: '#F6F5F0',
+    surface: '#FFFFFF',
+    surfaceAlt: '#ECEAE2',
+    ink: '#14181D',
+    muted: '#47525E',
+    faint: '#5A6572',
+    rule: '#D8D5CC',
+    trackBg: '#E2DFD5',
+    railCore: '#FFFFFF',
+    lines: {
+      emerald: '#009B6B',
+      cobalt: '#0074BE',
+      violet: '#7A49E0',
+      vermilion: '#E4522C',
+    },
+    tints: {
+      emerald: '#E6F5EF',
+      cobalt: '#E6F1FA',
+      violet: '#F0EBFC',
+      vermilion: '#FCECE7',
+    },
   },
 };
 
@@ -63,59 +85,66 @@ const THEMES = {
 
 const PROFILE = {
   handle: 'OliviaR13',
-  label: 'INDEPENDENT DEVELOPER · TOKYO, JAPAN',
-  tagline: 'Software, product design & everyday technology.',
-  command: '$ build --practical --tactile --effortless',
-  footer: 'Designed with curiosity. Built with intention.',
-  footnote: 'OliviaR13 · Tokyo · Design × Code',
+  lineCode: 'OL',
+  stationCode: '00',
+  prevJa: '渋谷',
+  prevEn: 'Shibuya',
+  nextJa: '秋葉原',
+  nextEn: 'Akihabara',
+  subtitle: 'Independent Developer · Tokyo · 東京',
+  lead: 'Software, product design & everyday technology.',
+  actionTitle: 'Follow @OliviaR13',
+  actionSub: 'Web · iOS · Motion · AI',
+  footerTitle: 'Designed with curiosity. Built with intention.',
+  footerSub: 'Olivia Line · Tokyo, Japan · @OliviaR13',
 };
 
 const PROJECTS = [
   {
     slug: 'myloon',
-    index: '01',
-    kind: 'PRODUCT · WEB',
+    code: '01',
+    line: 'emerald',
     title: 'MyLoon',
+    mapSub: 'プラグイン発見',
+    boardSub: 'プラグイン発見 · Product & Web',
     desc: 'A curated Loon plugin discovery platform and one-click install box. Browse, search, save, and install plugins through a clean web experience.',
     tags: ['JavaScript', 'Cloudflare Pages', 'Web'],
-    accent: 'a1',
+    liveLabel: 'olivia-loon-box.pages.dev',
     motif: 'box',
   },
   {
     slug: 'apple-pickup-tracker',
-    index: '02',
-    kind: 'APP · APPLE ECOSYSTEM',
+    code: '02',
+    line: 'cobalt',
     title: 'ApplePickupTracker',
+    mapSub: 'ストア受取追跡',
+    boardSub: 'ストア受取追跡 · iOS App',
     desc: 'An iOS companion for Apple Store pickup orders, bringing order updates into a native experience with system-level integrations.',
     tags: ['Swift', 'SwiftUI', 'iOS'],
-    accent: 'a2',
     motif: 'track',
   },
   {
     slug: 'react-micro-interactions',
-    index: '03',
-    kind: 'COMPONENTS · FRONTEND',
+    code: '03',
+    line: 'violet',
     title: 'react-micro-interactions',
+    mapSub: '触感UI部品',
+    boardSub: '触感UI部品 · 47 Components',
     desc: 'A collection of 47 polished React micro-interaction components focused on the tactile details that make interfaces feel alive.',
     tags: ['React', 'TypeScript', 'Motion'],
-    accent: 'a3',
     motif: 'toggle',
   },
   {
     slug: 'claude-skills',
-    index: '04',
-    kind: 'AI · DESIGN ENGINEERING',
+    code: '04',
+    line: 'vermilion',
     title: 'Claude Skills',
+    mapSub: 'AI設計スキル',
+    boardSub: 'AI設計スキル · Design Systems',
     desc: 'Reusable visual design systems and interface skills that bring real, considered craft into AI-assisted workflows.',
     tags: ['Claude Skills', 'Design Systems', 'CSS'],
-    accent: 'a1',
-    motif: 'spark',
+    motif: 'grid',
   },
-];
-
-const STACK = [
-  ['TypeScript', 'JavaScript', 'React', 'HTML5', 'CSS', 'Motion', 'Swift', 'SwiftUI', 'iOS'],
-  ['Cloudflare', 'GitHub Actions', 'Product Design', 'UI Engineering', 'Micro-interactions', 'Design Systems', 'AI-Assisted Workflows'],
 ];
 
 /* ------------------------------------------------------------------ */
@@ -125,38 +154,75 @@ const STACK = [
 const esc = (s) =>
   String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-/** Greedy word wrap by character count (SVG has no native text wrapping). */
-function wrap(text, max) {
+/** Approximate horizontal advance for Schibsted Grotesk + CJK fallback. */
+function sansWidth(s, size) {
+  let w = 0;
+  for (const ch of s) {
+    if (ch.charCodeAt(0) > 0x2e00) {
+      w += size * 1.02;
+    } else if ('ijlI.,!|:; '.includes(ch)) {
+      w += size * 0.3;
+    } else if ('mwMW@'.includes(ch)) {
+      w += size * 0.84;
+    } else if (ch >= 'A' && ch <= 'Z') {
+      w += size * 0.66;
+    } else {
+      w += size * 0.54;
+    }
+  }
+  return w;
+}
+
+/** Width-aware greedy line wrapper (SVG has no native text wrapping). */
+function wrapByWidth(text, fontSize, maxWidthPx, maxLines) {
   const lines = [];
   let cur = '';
   for (const word of text.split(/\s+/)) {
-    if (cur && (cur + ' ' + word).length > max) {
+    const candidate = cur ? `${cur} ${word}` : word;
+    if (cur && sansWidth(candidate, fontSize) > maxWidthPx) {
       lines.push(cur);
       cur = word;
     } else {
-      cur = cur ? `${cur} ${word}` : word;
+      cur = candidate;
     }
   }
   if (cur) lines.push(cur);
+  if (maxLines && lines.length > maxLines) {
+    throw new Error(`Text "${text.slice(0, 32)}..." wrapped to ${lines.length} lines (max ${maxLines}).`);
+  }
   return lines;
 }
 
-/** Rough advance width for a monospace string. */
-const monoWidth = (s, size) => s.length * size * 0.6;
+let FONT_CSS = '';
+async function loadEmbeddedFonts() {
+  const [groteskB64, monoB64] = await Promise.all([
+    readFile(join(FONTS_DIR, 'schibsted-grotesk-latin.woff2')).then((b) => b.toString('base64')),
+    readFile(join(FONTS_DIR, 'jetbrains-mono-latin.woff2')).then((b) => b.toString('base64')),
+  ]);
+  FONT_CSS = `
+    @font-face {
+      font-family: 'Schibsted Grotesk';
+      font-style: normal;
+      font-weight: 400 800;
+      src: url('data:font/woff2;base64,${groteskB64}') format('woff2');
+    }
+    @font-face {
+      font-family: 'JetBrains Mono';
+      font-style: normal;
+      font-weight: 400 700;
+      src: url('data:font/woff2;base64,${monoB64}') format('woff2');
+    }`;
+}
 
-const baseStyle = () => `
+const baseStyle = () => `${FONT_CSS}
     .sans { font-family: ${SANS}; }
-    .mono { font-family: ${MONO}; }
-    @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .25; } }
-    @keyframes breathe { 0%,100% { opacity: .55; } 50% { opacity: 1; } }
-    @keyframes spin { to { transform: rotate(360deg); } }
-    @keyframes blink { 0%,49% { opacity: 1; } 50%,100% { opacity: 0; } }
+    .mono { font-family: ${MONO}; font-variant-numeric: tabular-nums; }
     @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }`;
 
-const svg = ({ w, h, title, desc, style, defs = '', body }) => `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" fill="none" role="img" aria-labelledby="t d">
+const svg = ({ w, h, title, desc, style = '', defs = '', body }) => `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" fill="none" role="img" aria-labelledby="t d">
   <title id="t">${esc(title)}</title>
   <desc id="d">${esc(desc)}</desc>
-  <style>${baseStyle()}${style ?? ''}
+  <style>${baseStyle()}${style}
   </style>
   <defs>${defs}
   </defs>
@@ -164,94 +230,140 @@ ${body}
 </svg>
 `;
 
+/** Authentic Tokyo Metro double-ring station numbering roundel (mono reserved strictly for station codes). */
+function roundel(t, { cx, cy, r = 21, color, line = 'OL', code }) {
+  const ring = Math.max(4, Math.round(r * 0.23));
+  const codeSize = Math.round(r * 0.62);
+  const lineSize = Math.round(r * 0.42);
+  return `<g>
+      <circle cx="${cx}" cy="${cy}" r="${r}" fill="${t.surface}" stroke="${color}" stroke-width="${ring}"/>
+      <text x="${cx}" y="${cy - r * 0.14}" text-anchor="middle" class="mono" font-size="${lineSize}" font-weight="700" letter-spacing="0.4" fill="${t.muted}">${esc(line)}</text>
+      <text x="${cx}" y="${cy + r * 0.5}" text-anchor="middle" class="mono" font-size="${codeSize}" font-weight="700" fill="${t.ink}">${esc(code)}</text>
+    </g>`;
+}
+
+/** Five-point geometric vector star (never a unicode glyph). */
+function vectorStar(cx, cy, outerR, fill) {
+  const innerR = outerR * 0.44;
+  const pts = [];
+  for (let i = 0; i < 10; i++) {
+    const rad = i % 2 === 0 ? outerR : innerR;
+    const angle = -Math.PI / 2 + (i * Math.PI) / 5;
+    pts.push(`${(cx + rad * Math.cos(angle)).toFixed(2)},${(cy + rad * Math.sin(angle)).toFixed(2)}`);
+  }
+  return `<polygon points="${pts.join(' ')}" fill="${fill}"/>`;
+}
+
 /* ------------------------------------------------------------------ */
-/* Header                                                              */
+/* Header: Station Nameplate + Olivia Line Route Map (640x344)         */
 /* ------------------------------------------------------------------ */
 
 function header(t) {
-  const W = 1000;
-  const H = 340;
-  const cx = 810;
-  const cy = 170;
-  const caretX = 60 + monoWidth(PROFILE.command, 15) + 6;
+  const W = 640;
+  const H = 344;
+  const xs = [68, 198, 396, 568];
+  const trackY = 242;
+  const dividerSeg = W / 4;
 
   const style = `
-    .aurora { animation: drift 16s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
-    .aurora.b { animation-duration: 21s; animation-delay: -6s; }
-    .aurora.c { animation-duration: 26s; animation-delay: -12s; }
-    @keyframes drift { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(-48px,28px) scale(1.12); } }
-    .orbit { transform-origin: ${cx}px ${cy}px; animation: spin 18s linear infinite; }
-    .orbit.slow { animation-duration: 34s; animation-direction: reverse; }
-    .orbit.fast { animation-duration: 9s; }
-    .core { transform-box: fill-box; transform-origin: center; animation: core 3.2s ease-in-out infinite; }
-    @keyframes core { 0%,100% { transform: scale(.85); opacity: .7; } 50% { transform: scale(1.15); opacity: 1; } }
-    .dot { animation: pulse 2s ease-in-out infinite; }
-    .caret { animation: blink 1.05s steps(1) infinite; }`;
+    .train-car {
+      transform: translateX(${xs[0]}px);
+      animation: metroRide 18s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+    @keyframes metroRide {
+      0%, 8%   { transform: translateX(${xs[0]}px); }
+      16%, 24% { transform: translateX(${xs[1]}px); }
+      32%, 40% { transform: translateX(${xs[2]}px); }
+      48%, 58% { transform: translateX(${xs[3]}px); }
+      66%, 74% { transform: translateX(${xs[2]}px); }
+      82%, 90% { transform: translateX(${xs[1]}px); }
+      97%, 100%{ transform: translateX(${xs[0]}px); }
+    }`;
 
   const defs = `
-    <clipPath id="frame"><rect width="${W}" height="${H}" rx="24"/></clipPath>
-    <linearGradient id="bg" x1="0" y1="0" x2="${W}" y2="${H}" gradientUnits="userSpaceOnUse">
-      <stop stop-color="${t.bg}"/><stop offset="1" stop-color="${t.bg2}"/>
-    </linearGradient>
-    <linearGradient id="name" x1="56" y1="0" x2="420" y2="0" gradientUnits="userSpaceOnUse" spreadMethod="reflect">
-      <stop stop-color="${t.a1}"/><stop offset=".5" stop-color="${t.a2}"/><stop offset="1" stop-color="${t.a3}"/>
-      <animateTransform attributeName="gradientTransform" type="translate" values="0 0;364 0;0 0" dur="10s" repeatCount="indefinite"/>
-    </linearGradient>
-    <radialGradient id="core" cx=".5" cy=".5" r=".5">
-      <stop stop-color="${t.a1}" stop-opacity=".9"/><stop offset="1" stop-color="${t.a1}" stop-opacity="0"/>
-    </radialGradient>
-    <filter id="blur" filterUnits="userSpaceOnUse" x="-200" y="-200" width="${W + 400}" height="${H + 400}">
-      <feGaussianBlur stdDeviation="60"/>
-    </filter>
-    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
-      <circle cx="1" cy="1" r="1" fill="${t.grid}"/>
-    </pattern>
-    <linearGradient id="fadeG" x1="0" y1="0" x2="${W}" y2="0" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#fff" stop-opacity=".9"/>
-    </linearGradient>
-    <mask id="fade"><rect width="${W}" height="${H}" fill="url(#fadeG)"/></mask>`;
+    <clipPath id="boardFrame"><rect width="${W}" height="${H}" rx="8"/></clipPath>`;
 
-  const body = `  <g clip-path="url(#frame)">
-    <rect width="${W}" height="${H}" fill="url(#bg)"/>
-    <g filter="url(#blur)" opacity="${t.glow}">
-      <circle class="aurora" cx="790" cy="70" r="150" fill="${t.a1}"/>
-      <circle class="aurora b" cx="930" cy="300" r="130" fill="${t.a3}"/>
-      <circle class="aurora c" cx="560" cy="350" r="110" fill="${t.a2}"/>
-    </g>
-    <rect width="${W}" height="${H}" fill="url(#dots)" mask="url(#fade)"/>
+  const stations = PROJECTS.map((p, i) => {
+    const x = xs[i];
+    const c = t.lines[p.line];
+    const titleSize = p.title.length > 20 ? 15 : 16;
+    return `    <g>
+      ${roundel(t, { cx: x, cy: trackY, r: 20, color: c, line: PROFILE.lineCode, code: p.code })}
+      <text x="${x}" y="292" text-anchor="middle" class="sans" font-size="${titleSize}" font-weight="700" letter-spacing="-0.015em" fill="${t.ink}">${esc(p.title)}</text>
+      <text x="${x}" y="315" text-anchor="middle" class="sans" font-size="14" font-weight="500" fill="${t.muted}">${esc(p.mapSub)}</text>
+    </g>`;
+  }).join('\n');
 
-    <!-- orbit system -->
-    <g stroke="${t.line}">
-      <circle cx="${cx}" cy="${cy}" r="62"/>
-      <circle cx="${cx}" cy="${cy}" r="104" stroke-dasharray="2 8"/>
-      <circle cx="${cx}" cy="${cy}" r="146" stroke-dasharray="1 6"/>
-      <path d="M${cx - 170} ${cy}H${cx + 170}M${cx} ${cy - 160}V${cy + 160}" stroke-opacity=".5"/>
-    </g>
-    <g class="orbit fast"><circle cx="${cx}" cy="${cy + 62}" r="3.5" fill="${t.a2}"/></g>
-    <g class="orbit"><circle cx="${cx + 104}" cy="${cy}" r="5" fill="${t.a1}"/><circle cx="${cx - 104}" cy="${cy}" r="2.5" fill="${t.text}" opacity=".6"/></g>
-    <g class="orbit slow"><circle cx="${cx}" cy="${cy - 146}" r="4" fill="${t.a3}"/></g>
-    <circle class="core" cx="${cx}" cy="${cy}" r="34" fill="url(#core)"/>
-    <circle cx="${cx}" cy="${cy}" r="7" fill="${t.a1}"/>
+  const body = `  <g clip-path="url(#boardFrame)">
+    <rect width="${W}" height="${H}" fill="${t.surface}"/>
+    <!-- Upper station nameplate fascia -->
+    <rect width="${W}" height="166" fill="${t.ground}"/>
+    <rect width="${W}" height="8" fill="${t.lines.emerald}"/>
 
-    <!-- copy -->
+    <!-- Authentic Tokyo Metro adjacent station bar -->
     <g>
-      <circle class="dot" cx="64" cy="86" r="4" fill="${t.a1}"/>
-      <text x="78" y="91" class="mono" font-size="13" letter-spacing="2.5" fill="${t.muted}">${esc(PROFILE.label)}</text>
+      <path d="M24 27L17 33L24 39" stroke="${t.muted}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="32" y="37" class="sans" font-size="14.5" font-weight="600" fill="${t.muted}">${esc(PROFILE.prevJa)} <tspan font-weight="500" fill="${t.faint}">${esc(PROFILE.prevEn)}</tspan></text>
     </g>
-    <text class="sans" x="54" y="182" font-size="92" font-weight="800" letter-spacing="-3.5" fill="url(#name)">${esc(PROFILE.handle)}</text>
-    <text class="sans" x="58" y="228" font-size="21" fill="${t.text}" opacity=".86">${esc(PROFILE.tagline)}</text>
     <g>
-      <text x="60" y="280" class="mono" font-size="15" fill="${t.faint}">${esc(PROFILE.command)}</text>
-      <rect class="caret" x="${caretX}" y="267" width="9" height="17" rx="1.5" fill="${t.a1}"/>
+      <text x="${W - 32}" y="37" text-anchor="end" class="sans" font-size="14.5" font-weight="600" fill="${t.muted}"><tspan font-weight="500" fill="${t.faint}">${esc(PROFILE.nextEn)}</tspan> ${esc(PROFILE.nextJa)}</text>
+      <path d="M${W - 24} 27L${W - 17} 33L${W - 24} 39" stroke="${t.muted}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
     </g>
+
+    <!-- Primary station identity: OL-00 + OliviaR13 -->
+    ${roundel(t, { cx: 48, cy: 98, r: 25, color: t.lines.emerald, line: PROFILE.lineCode, code: PROFILE.stationCode })}
+    <text x="86" y="102" class="sans" font-size="44" font-weight="800" letter-spacing="-0.025em" fill="${t.ink}">${esc(PROFILE.handle)}</text>
+    <text x="86" y="128" class="sans" font-size="15" font-weight="600" fill="${t.muted}">${esc(PROFILE.subtitle)}</text>
+    <text x="86" y="150" class="sans" font-size="14.5" font-weight="400" fill="${t.faint}">${esc(PROFILE.lead)}</text>
+
+    <!-- Flush right-hand fascia bay (no nested card, no eyebrow) -->
+    <line x1="442" y1="52" x2="442" y2="152" stroke="${t.rule}" stroke-width="1.2"/>
+    <g>
+      ${vectorStar(464, 94, 7.5, t.lines.vermilion)}
+      <text x="478" y="99" class="sans" font-size="16.5" font-weight="700" fill="${t.ink}">${esc(PROFILE.actionTitle)}</text>
+      <text x="458" y="125" class="sans" font-size="14.5" font-weight="500" fill="${t.muted}">${esc(PROFILE.actionSub)}</text>
+    </g>
+
+    <!-- Four-line transit fascia bar -->
+    <rect x="0" y="164" width="${dividerSeg}" height="6" fill="${t.lines.emerald}"/>
+    <rect x="${dividerSeg}" y="164" width="${dividerSeg}" height="6" fill="${t.lines.cobalt}"/>
+    <rect x="${dividerSeg * 2}" y="164" width="${dividerSeg}" height="6" fill="${t.lines.violet}"/>
+    <rect x="${dividerSeg * 3}" y="164" width="${dividerSeg}" height="6" fill="${t.lines.vermilion}"/>
+
+    <!-- Lower deck: Olivia Line Route Map -->
+    <text x="24" y="198" class="sans" font-size="14.5" font-weight="700" letter-spacing="0.4" fill="${t.muted}">OLIVIA LINE · <tspan font-weight="600" fill="${t.faint}">路線図</tspan></text>
+    <text x="${W - 24}" y="198" text-anchor="end" class="sans" font-size="14" font-weight="500" fill="${t.faint}">4 Stations · Web / iOS / Motion / AI</text>
+
+    <!-- Track casing & line segments -->
+    <line x1="36" y1="${trackY}" x2="${W - 36}" y2="${trackY}" stroke="${t.trackBg}" stroke-width="13" stroke-linecap="round"/>
+    <line x1="40" y1="${trackY}" x2="${xs[0]}" y2="${trackY}" stroke="${t.lines.emerald}" stroke-width="7.5" stroke-linecap="round"/>
+    <line x1="${xs[0]}" y1="${trackY}" x2="${xs[1]}" y2="${trackY}" stroke="${t.lines.emerald}" stroke-width="7.5"/>
+    <line x1="${xs[1]}" y1="${trackY}" x2="${xs[2]}" y2="${trackY}" stroke="${t.lines.cobalt}" stroke-width="7.5"/>
+    <line x1="${xs[2]}" y1="${trackY}" x2="${xs[3]}" y2="${trackY}" stroke="${t.lines.violet}" stroke-width="7.5"/>
+    <line x1="${xs[3]}" y1="${trackY}" x2="${W - 44}" y2="${trackY}" stroke="${t.lines.vermilion}" stroke-width="7.5" stroke-linecap="round"/>
+    <path d="M${W - 46} ${trackY - 5}L${W - 36} ${trackY}L${W - 46} ${trackY + 5}" stroke="${t.lines.vermilion}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="42" y1="${trackY}" x2="${W - 48}" y2="${trackY}" stroke="${t.railCore}" stroke-width="1.6" stroke-opacity="0.7"/>
+
+    <!-- Single orchestrated train indicator -->
+    <g class="train-car">
+      <rect x="-18" y="${trackY - 35}" width="36" height="13" rx="4" fill="${t.ink}"/>
+      <rect x="-15" y="${trackY - 26.5}" width="30" height="2" rx="1" fill="${t.lines.emerald}"/>
+      <rect x="-12" y="${trackY - 32}" width="6.5" height="3.8" rx="1" fill="${t.surface}"/>
+      <rect x="-3" y="${trackY - 32}" width="6.5" height="3.8" rx="1" fill="${t.surface}"/>
+      <rect x="6" y="${trackY - 32}" width="6" height="3.8" rx="1" fill="${t.surface}"/>
+      <path d="M-4 ${trackY - 22}L0 ${trackY - 18}L4 ${trackY - 22}Z" fill="${t.ink}"/>
+    </g>
+
+    <!-- 4 Station nodes -->
+${stations}
   </g>
-  <rect x=".5" y=".5" width="${W - 1}" height="${H - 1}" rx="23.5" stroke="${t.line}"/>`;
+  <rect x="0.75" y="0.75" width="${W - 1.5}" height="${H - 1.5}" rx="7.25" stroke="${t.rule}" stroke-width="1.5"/>`;
 
   return svg({
     w: W,
     h: H,
-    title: `${PROFILE.handle} — Independent Developer`,
-    desc: `${PROFILE.tagline} Based in Tokyo, Japan.`,
+    title: `${PROFILE.handle} — Tokyo Metro Olivia Line Route Map`,
+    desc: `${PROFILE.subtitle}. ${PROFILE.lead} Stations: ${PROJECTS.map((p) => `${PROFILE.lineCode}-${p.code} ${p.title}`).join(', ')}.`,
     style,
     defs,
     body,
@@ -259,196 +371,204 @@ function header(t) {
 }
 
 /* ------------------------------------------------------------------ */
-/* Project cards                                                       */
+/* Flagship Bay: OL-01 MyLoon (640x224)                                */
 /* ------------------------------------------------------------------ */
 
-/** Small animated illustration per project, drawn inside a 92×72 box. */
-const MOTIFS = {
-  // A plugin dropping into an install box.
-  box: (t, c) => `
-      <style>
-        .drop { animation: drop 2.4s cubic-bezier(.5,0,.75,0) infinite; }
-        @keyframes drop { 0% { transform: translateY(-6px); opacity: 0; } 15% { opacity: 1; } 70% { transform: translateY(30px); opacity: 1; } 85%,100% { transform: translateY(34px); opacity: 0; } }
-        .lid { transform-box: fill-box; transform-origin: center; animation: lid 2.4s ease-in-out infinite; }
-        @keyframes lid { 0%,65%,100% { transform: scaleX(1); } 78% { transform: scaleX(1.25); } }
-      </style>
-      <rect x="24" y="34" width="44" height="34" rx="8" stroke="${c}" stroke-width="2"/>
-      <path class="lid" d="M30 34h32" stroke="${c}" stroke-width="3" stroke-linecap="round"/>
-      <rect class="drop" x="40" y="4" width="12" height="12" rx="3.5" fill="${c}"/>`,
+function flagshipBay(t, p) {
+  const W = 640;
+  const H = 224;
+  const c = t.lines[p.line];
+  const lines = wrapByWidth(p.desc, 15, 368, 4);
 
-  // Order progress moving through pickup stages.
-  track: (t, c) => `
-      <style>
-        .prog { stroke-dasharray: 80; animation: prog 3.6s ease-in-out infinite; }
-        @keyframes prog { 0% { stroke-dashoffset: 80; } 70%,100% { stroke-dashoffset: 0; } }
-        .stop2 { animation: on 3.6s steps(1) infinite; } .stop3 { animation: on3 3.6s steps(1) infinite; }
-        @keyframes on { 0%,34% { fill: ${t.line}; } 35%,100% { fill: ${c}; } }
-        @keyframes on3 { 0%,69% { fill: ${t.line}; } 70%,100% { fill: ${c}; } }
-      </style>
-      <path d="M6 38h80" stroke="${t.line}" stroke-width="4" stroke-linecap="round"/>
-      <path class="prog" d="M6 38h80" stroke="${c}" stroke-width="4" stroke-linecap="round"/>
-      <circle cx="6" cy="38" r="7" fill="${c}"/>
-      <circle class="stop2" cx="46" cy="38" r="7" fill="${t.line}"/>
-      <circle class="stop3" cx="86" cy="38" r="7" fill="${t.line}"/>`,
-
-  // A toggle switch flipping on and off.
-  toggle: (t, c) => `
-      <style>
-        .track { animation: tfill 2.8s ease-in-out infinite; }
-        .knob { animation: knob 2.8s cubic-bezier(.5,1.6,.4,1) infinite; }
-        @keyframes tfill { 0%,40%,100% { fill: ${t.line}; } 50%,90% { fill: ${c}; } }
-        @keyframes knob { 0%,40%,100% { transform: translateX(0); } 50%,90% { transform: translateX(30px); } }
-      </style>
-      <rect class="track" x="14" y="20" width="66" height="36" rx="18" fill="${t.line}"/>
-      <circle class="knob" cx="32" cy="38" r="13" fill="${t.panel}"/>`,
-
-  // A rotating four-point spark with twinkles.
-  spark: (t, c) => `
-      <style>
-        .spark { transform-box: fill-box; transform-origin: center; animation: spark 6s ease-in-out infinite; }
-        @keyframes spark { 0% { transform: rotate(0) scale(.9); } 50% { transform: rotate(90deg) scale(1.08); } 100% { transform: rotate(180deg) scale(.9); } }
-        .tw { animation: pulse 1.8s ease-in-out infinite; } .tw.b { animation-delay: -.9s; }
-      </style>
-      <defs><linearGradient id="sg" x1="16" y1="6" x2="76" y2="66" gradientUnits="userSpaceOnUse"><stop stop-color="${t.a1}"/><stop offset=".5" stop-color="${t.a2}"/><stop offset="1" stop-color="${t.a3}"/></linearGradient></defs>
-      <path class="spark" d="M46 6C48 26 56 34 76 36C56 38 48 46 46 66C44 46 36 38 16 36C36 34 44 26 46 6Z" fill="url(#sg)"/>
-      <circle class="tw" cx="80" cy="12" r="3" fill="${t.a3}"/>
-      <circle class="tw b" cx="12" cy="62" r="2.5" fill="${t.a2}"/>`,
-};
-
-function card(t, p) {
-  const W = 480;
-  const H = 280;
-  const c = t[p.accent];
-  const lines = wrap(p.desc, 60);
-  if (lines.length > 3) throw new Error(`Description for "${p.slug}" wraps to ${lines.length} lines (max 3).`);
-  const titleSize = p.title.length > 20 ? 26 : 30;
-
-  let tagX = 28;
+  let tagX = 24;
   const tags = p.tags
     .map((tag) => {
-      const w = monoWidth(tag, 12) + 22;
-      const out = `    <g transform="translate(${tagX} 228)"><rect width="${w}" height="26" rx="13" fill="${c}" fill-opacity=".1" stroke="${c}" stroke-opacity=".35"/><text x="11" y="17.5" class="mono" font-size="12" fill="${c}">${esc(tag)}</text></g>`;
+      const w = Math.round(sansWidth(tag, 14) + 28);
+      const out = `    <g transform="translate(${tagX} 178)">
+      <rect width="${w}" height="28" rx="4" fill="${t.ground}" stroke="${t.rule}" stroke-width="1.2"/>
+      <circle cx="11.5" cy="14" r="3.5" fill="${c}"/>
+      <text x="20" y="19" class="sans" font-size="14" font-weight="600" fill="${t.ink}">${esc(tag)}</text>
+    </g>`;
       tagX += w + 8;
       return out;
     })
     .join('\n');
 
-  const style = `
-    .glow { animation: breathe 5s ease-in-out infinite; }
-    .sweep { animation: sweep 4.5s cubic-bezier(.6,0,.4,1) infinite; }
-    @keyframes sweep { from { transform: translateX(-160px); } to { transform: translateX(${W + 20}px); } }`;
+  if (tagX - 8 > 398) {
+    throw new Error(`Flagship tags overflow left bay (${tagX - 8} > 398).`);
+  }
 
   const defs = `
-    <clipPath id="frame"><rect width="${W}" height="${H}" rx="20"/></clipPath>
-    <radialGradient id="glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(${W - 40} 20) scale(260 200)">
-      <stop stop-color="${c}" stop-opacity=".22"/><stop offset="1" stop-color="${c}" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="sw" x1="0" y1="0" x2="160" y2="0" gradientUnits="userSpaceOnUse">
-      <stop stop-color="${c}" stop-opacity="0"/><stop offset=".5" stop-color="${c}"/><stop offset="1" stop-color="${c}" stop-opacity="0"/>
-    </linearGradient>`;
+    <clipPath id="bayFrame"><rect width="${W}" height="${H}" rx="8"/></clipPath>`;
 
-  const body = `  <g clip-path="url(#frame)">
-    <rect width="${W}" height="${H}" fill="${t.panel}"/>
-    <rect class="glow" width="${W}" height="${H}" fill="url(#glow)"/>
-    <rect class="sweep" y="${H - 3}" width="160" height="3" fill="url(#sw)"/>
+  const body = `  <g clip-path="url(#bayFrame)">
+    <rect width="${W}" height="${H}" fill="${t.surface}"/>
+    <rect width="${W}" height="6" fill="${c}"/>
+
+    <!-- Left identity & description -->
+    ${roundel(t, { cx: 44, cy: 46, r: 21, color: c, line: PROFILE.lineCode, code: p.code })}
+    <text x="76" y="45" class="sans" font-size="24" font-weight="800" letter-spacing="-0.02em" fill="${t.ink}">${esc(p.title)}</text>
+    <text x="76" y="66" class="sans" font-size="14.5" font-weight="500" fill="${t.muted}">${esc(p.boardSub)}</text>
+
+${lines.map((l, i) => `    <text x="24" y="${96 + i * 21}" class="sans" font-size="15" font-weight="400" fill="${t.muted}">${esc(l)}</text>`).join('\n')}
+${tags}
+
+    <!-- Architectural divider -->
+    <line x1="408" y1="22" x2="408" y2="${H - 22}" stroke="${t.rule}" stroke-width="1.2"/>
+
+    <!-- Right flagship system schematic (plugin discovery -> one-click box) -->
+    <g transform="translate(422 24)">
+      <rect x="0" y="0" width="196" height="118" rx="6" fill="${t.ground}" stroke="${t.rule}" stroke-width="1.2"/>
+      <!-- Top search/plugin modules -->
+      <rect x="14" y="16" width="50" height="24" rx="4" fill="${t.surface}" stroke="${c}" stroke-width="1.6"/>
+      <rect x="73" y="16" width="50" height="24" rx="4" fill="${t.surface}" stroke="${c}" stroke-width="1.6"/>
+      <rect x="132" y="16" width="50" height="24" rx="4" fill="${t.surface}" stroke="${t.rule}" stroke-width="1.4"/>
+      <circle cx="24" cy="28" r="2.8" fill="${c}"/>
+      <circle cx="83" cy="28" r="2.8" fill="${c}"/>
+      <circle cx="142" cy="28" r="2.8" fill="${t.faint}"/>
+      <path d="M31 28H55M90 28H114M149 28H173" stroke="${t.muted}" stroke-width="1.6" stroke-linecap="round"/>
+      <!-- Routing bus into install box -->
+      <path d="M39 40V54H98M98 40V68" stroke="${c}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="10" y="68" width="176" height="34" rx="5" fill="${t.tints.emerald}" stroke="${c}" stroke-width="1.8"/>
+      <circle cx="23" cy="85" r="4" fill="${c}"/>
+      <text x="33" y="89.5" class="sans" font-size="13" font-weight="700" fill="${t.ink}">One-Click Install Box</text>
+    </g>
+
+    <!-- Destination readout -->
+    <g transform="translate(422 166)">
+      <rect width="196" height="36" rx="5" fill="${t.surfaceAlt}" stroke="${t.rule}" stroke-width="1.2"/>
+      <circle cx="13" cy="18" r="3.8" fill="${c}"/>
+      <text x="23" y="22.5" class="sans" font-size="12.5" font-weight="600" fill="${t.ink}">${esc(p.liveLabel)}</text>
+    </g>
   </g>
-  <rect x=".5" y=".5" width="${W - 1}" height="${H - 1}" rx="19.5" stroke="${t.line}"/>
-  <text x="28" y="46" class="mono" font-size="12" letter-spacing="2"><tspan fill="${c}" font-weight="700">${p.index}</tspan><tspan fill="${t.muted}"> / ${esc(p.kind)}</tspan></text>
-  <g transform="translate(${W - 120} 22)">${MOTIFS[p.motif](t, c)}
-  </g>
-  <text x="26" y="128" class="sans" font-size="${titleSize}" font-weight="750" letter-spacing="-.8" fill="${t.text}">${esc(p.title)}</text>
-${lines.map((l, i) => `  <text x="28" y="${160 + i * 21}" class="sans" font-size="14.5" fill="${t.muted}">${esc(l)}</text>`).join('\n')}
-${tags}`;
-
-  return svg({ w: W, h: H, title: p.title, desc: p.desc, style, defs, body });
-}
-
-/* ------------------------------------------------------------------ */
-/* Stack marquee                                                       */
-/* ------------------------------------------------------------------ */
-
-function stack(t) {
-  const W = 1000;
-  const H = 200;
-  const chipH = 40;
-  const gap = 12;
-  const accents = ['a1', 'a2', 'a3'];
-
-  const rows = STACK.map((items, r) => {
-    const widths = items.map((s) => s.length * 15 * 0.56 + 44);
-    const unit = widths.reduce((a, b) => a + b + gap, 0);
-    const copies = Math.ceil((W + unit) / unit);
-    let x = 0;
-    const chips = [];
-    for (let k = 0; k < copies; k++) {
-      items.forEach((s, i) => {
-        const c = t[accents[(i + r) % 3]];
-        chips.push(
-          `<g transform="translate(${x.toFixed(1)} 0)"><rect width="${widths[i].toFixed(1)}" height="${chipH}" rx="20" fill="${t.panel}" stroke="${t.line}"/><circle cx="20" cy="20" r="4" fill="${c}"/><text x="32" y="25.5" class="sans" font-size="15" font-weight="600" fill="${t.text}">${esc(s)}</text></g>`,
-        );
-        x += widths[i] + gap;
-      });
-    }
-    return { unit, chips };
-  });
-
-  const style = `
-${rows.map((r, i) => `    .row${i} { animation: m${i} ${(r.unit / 28).toFixed(1)}s linear infinite${i % 2 ? ' reverse' : ''}; }
-    @keyframes m${i} { to { transform: translateX(-${r.unit.toFixed(1)}px); } }`).join('\n')}`;
-
-  const defs = `
-    <linearGradient id="edge" x1="0" y1="0" x2="${W}" y2="0" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#fff" stop-opacity="0"/><stop offset=".08" stop-color="#fff"/><stop offset=".92" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
-    </linearGradient>
-    <mask id="edges"><rect width="${W}" height="${H}" fill="url(#edge)"/></mask>`;
-
-  const body = `  <text x="${W / 2}" y="26" text-anchor="middle" class="mono" font-size="12" letter-spacing="3" fill="${t.muted}">TOOLS · PLATFORMS · FOCUS</text>
-  <g mask="url(#edges)">
-${rows.map((r, i) => `    <g transform="translate(0 ${54 + i * (chipH + 22)})"><g class="row${i}">\n      ${r.chips.join('\n      ')}\n    </g></g>`).join('\n')}
-  </g>`;
+  <rect x="0.75" y="0.75" width="${W - 1.5}" height="${H - 1.5}" rx="7.25" stroke="${t.rule}" stroke-width="1.5"/>`;
 
   return svg({
     w: W,
     h: H,
-    title: 'Stack & Craft',
-    desc: STACK.flat().join(', '),
-    style,
+    title: `${PROFILE.lineCode}-${p.code} ${p.title}`,
+    desc: p.desc,
     defs,
     body,
   });
 }
 
 /* ------------------------------------------------------------------ */
-/* Footer                                                              */
+/* Platform Timetable Strips: OL-02..OL-04 (640x184 each)              */
+/* ------------------------------------------------------------------ */
+
+const STRIP_MOTIFS = {
+  track: (t, c) => `
+    <path d="M8 22H92" stroke="${t.rule}" stroke-width="3" stroke-linecap="round"/>
+    <path d="M8 22H62" stroke="${c}" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="12" cy="22" r="5.5" fill="${c}"/>
+    <circle cx="50" cy="22" r="5.5" fill="${c}"/>
+    <circle cx="88" cy="22" r="5.5" fill="${t.surface}" stroke="${t.rule}" stroke-width="2.4"/>`,
+
+  toggle: (t, c) => `
+    <rect x="18" y="8" width="60" height="28" rx="14" fill="${t.tints.violet}" stroke="${c}" stroke-width="2"/>
+    <circle cx="62" cy="22" r="9.5" fill="${c}"/>
+    <circle cx="62" cy="22" r="3.5" fill="${t.surface}"/>
+    <path d="M28 22H40" stroke="${c}" stroke-width="2" stroke-linecap="round"/>`,
+
+  grid: (t, c) => `
+    <rect x="14" y="4" width="32" height="16" rx="3" fill="${t.tints.vermilion}" stroke="${c}" stroke-width="1.6"/>
+    <rect x="52" y="4" width="32" height="16" rx="3" fill="${t.ground}" stroke="${t.rule}" stroke-width="1.6"/>
+    <rect x="14" y="24" width="32" height="16" rx="3" fill="${t.ground}" stroke="${t.rule}" stroke-width="1.6"/>
+    <rect x="52" y="24" width="32" height="16" rx="3" fill="${t.tints.vermilion}" stroke="${c}" stroke-width="1.6"/>
+    <circle cx="24" cy="12" r="2.5" fill="${c}"/>
+    <circle cx="62" cy="32" r="2.5" fill="${c}"/>`,
+};
+
+function platformStrip(t, p) {
+  const W = 640;
+  const H = 184;
+  const c = t.lines[p.line];
+  const lines = wrapByWidth(p.desc, 15, 396, 3);
+  const titleSize = p.title.length > 20 ? 20 : 22;
+
+  let chipX = 76;
+  const chips = p.tags
+    .map((tag) => {
+      const w = Math.round(sansWidth(tag, 13.5) + 26);
+      const chip = `    <g transform="translate(${chipX} 142)">
+      <rect width="${w}" height="26" rx="4" fill="${t.ground}" stroke="${t.rule}" stroke-width="1.2"/>
+      <circle cx="11" cy="13" r="3.2" fill="${c}"/>
+      <text x="19" y="17.5" class="sans" font-size="13.5" font-weight="600" fill="${t.ink}">${esc(tag)}</text>
+    </g>`;
+      chipX += w + 8;
+      return chip;
+    })
+    .join('\n');
+
+  if (chipX - 8 > 474) {
+    throw new Error(`Platform strip chips for "${p.slug}" overflow left bay (${chipX - 8} > 474).`);
+  }
+
+  const defs = `
+    <clipPath id="stripFrame"><rect width="${W}" height="${H}" rx="8"/></clipPath>`;
+
+  const body = `  <g clip-path="url(#stripFrame)">
+    <rect width="${W}" height="${H}" fill="${t.surface}"/>
+    <rect width="${W}" height="5" fill="${c}"/>
+
+    <!-- Left station roundel + heading + description + transfer chips -->
+    ${roundel(t, { cx: 44, cy: 50, r: 21, color: c, line: PROFILE.lineCode, code: p.code })}
+    <text x="76" y="44" class="sans" font-size="${titleSize}" font-weight="800" letter-spacing="-0.02em" fill="${t.ink}">${esc(p.title)}</text>
+    <text x="76" y="65" class="sans" font-size="14.5" font-weight="500" fill="${t.muted}">${esc(p.boardSub)}</text>
+
+${lines.map((l, i) => `    <text x="76" y="${91 + i * 20}" class="sans" font-size="15" font-weight="400" fill="${t.muted}">${esc(l)}</text>`).join('\n')}
+${chips}
+
+    <!-- Right platform schematic bay -->
+    <line x1="488" y1="20" x2="488" y2="${H - 20}" stroke="${t.rule}" stroke-width="1.2"/>
+    <g transform="translate(509 64) scale(1.12)">${STRIP_MOTIFS[p.motif](t, c)}
+    </g>
+  </g>
+  <rect x="0.75" y="0.75" width="${W - 1.5}" height="${H - 1.5}" rx="7.25" stroke="${t.rule}" stroke-width="1.5"/>`;
+
+  return svg({
+    w: W,
+    h: H,
+    title: `${PROFILE.lineCode}-${p.code} ${p.title}`,
+    desc: p.desc,
+    defs,
+    body,
+  });
+}
+
+/* ------------------------------------------------------------------ */
+/* Footer: Terminal Signboard (640x96)                                 */
 /* ------------------------------------------------------------------ */
 
 function footer(t) {
-  const W = 1000;
-  const H = 150;
+  const W = 640;
+  const H = 96;
+  const seg = W / 4;
 
-  const wave = (y, amp, period) => {
-    let d = `M0 ${y} q${period / 4} ${-amp} ${period / 2} 0`;
-    for (let x = period / 2; x < W + period * 2; x += period / 2) d += ` t${period / 2} 0`;
-    return d;
-  };
+  const defs = `
+    <clipPath id="footerFrame"><rect width="${W}" height="${H}" rx="8"/></clipPath>`;
 
-  const waves = [
-    { y: 40, amp: 14, period: 200, c: t.a1, o: 0.5, dur: 9 },
-    { y: 48, amp: 10, period: 160, c: t.a2, o: 0.35, dur: 7 },
-    { y: 56, amp: 8, period: 240, c: t.a3, o: 0.3, dur: 12 },
-  ];
+  const body = `  <g clip-path="url(#footerFrame)">
+    <rect width="${W}" height="${H}" fill="${t.surface}"/>
+    <rect x="0" y="0" width="${seg}" height="5" fill="${t.lines.emerald}"/>
+    <rect x="${seg}" y="0" width="${seg}" height="5" fill="${t.lines.cobalt}"/>
+    <rect x="${seg * 2}" y="0" width="${seg}" height="5" fill="${t.lines.violet}"/>
+    <rect x="${seg * 3}" y="0" width="${seg}" height="5" fill="${t.lines.vermilion}"/>
 
-  const style = `
-${waves.map((w, i) => `    .w${i} { animation: w${i} ${w.dur}s linear infinite; }
-    @keyframes w${i} { to { transform: translateX(-${w.period}px); } }`).join('\n')}`;
-
-  const body = `  <g stroke-width="1.6" stroke-linecap="round">
-${waves.map((w, i) => `    <path class="w${i}" d="${wave(w.y, w.amp, w.period)}" stroke="${w.c}" stroke-opacity="${w.o}"/>`).join('\n')}
+    <text x="${W / 2}" y="46" text-anchor="middle" class="sans" font-size="18.5" font-weight="700" letter-spacing="-0.01em" fill="${t.ink}">${esc(PROFILE.footerTitle)}</text>
+    <text x="${W / 2}" y="72" text-anchor="middle" class="sans" font-size="14.5" font-weight="500" fill="${t.muted}">${esc(PROFILE.footerSub)}</text>
   </g>
-  <text x="${W / 2}" y="108" text-anchor="middle" class="sans" font-size="19" font-weight="600" fill="${t.text}">${esc(PROFILE.footer)}</text>
-  <text x="${W / 2}" y="134" text-anchor="middle" class="mono" font-size="12" letter-spacing="2" fill="${t.faint}">${esc(PROFILE.footnote)}</text>`;
+  <rect x="0.75" y="0.75" width="${W - 1.5}" height="${H - 1.5}" rx="7.25" stroke="${t.rule}" stroke-width="1.5"/>`;
 
-  return svg({ w: W, h: H, title: PROFILE.footer, desc: PROFILE.footnote, style, body });
+  return svg({
+    w: W,
+    h: H,
+    title: PROFILE.footerTitle,
+    desc: PROFILE.footerSub,
+    defs,
+    body,
+  });
 }
 
 /* ------------------------------------------------------------------ */
@@ -456,14 +576,25 @@ ${waves.map((w, i) => `    <path class="w${i}" d="${wave(w.y, w.amp, w.period)}"
 /* ------------------------------------------------------------------ */
 
 async function main() {
-  await rm(OUT, { recursive: true, force: true });
-  const files = {};
+  await loadEmbeddedFonts();
+  await mkdir(join(OUT, 'cards'), { recursive: true });
 
+  // Clean generated SVGs without touching assets/fonts/
+  for (const entry of await readdir(OUT)) {
+    if (entry.endsWith('.svg')) await rm(join(OUT, entry));
+  }
+  for (const entry of await readdir(join(OUT, 'cards'))) {
+    if (entry.endsWith('.svg')) await rm(join(OUT, 'cards', entry));
+  }
+
+  const files = {};
   for (const [name, t] of Object.entries(THEMES)) {
     files[`header-${name}.svg`] = header(t);
-    files[`stack-${name}.svg`] = stack(t);
     files[`footer-${name}.svg`] = footer(t);
-    for (const p of PROJECTS) files[`cards/${p.slug}-${name}.svg`] = card(t, p);
+    files[`cards/bay-${PROJECTS[0].slug}-${name}.svg`] = flagshipBay(t, PROJECTS[0]);
+    for (const p of PROJECTS.slice(1)) {
+      files[`cards/${p.slug}-${name}.svg`] = platformStrip(t, p);
+    }
   }
 
   for (const [rel, content] of Object.entries(files)) {

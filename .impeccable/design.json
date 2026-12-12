@@ -1,0 +1,522 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-12T00:36:00Z",
+  "title": "Design System: OliviaR13 Profile",
+  "extensions": {
+    "colorMeta": {
+      "primary": {
+        "role": "primary",
+        "displayName": "Chiyoda Emerald",
+        "canonical": "#009B6B",
+        "description": "Primary identity line for OL-00 and OL-01 MyLoon roundel rings, leading route track segments, header top fascia, flagship schematic boxes, and light-mode train stripe.",
+        "tonalRamp": [
+          "#032316",
+          "#00412A",
+          "#006242",
+          "#00875C",
+          "#28AB7A",
+          "#6ECAA0",
+          "#ADE2C8",
+          "#E0F9EC"
+        ]
+      },
+      "primary-text-light": {
+        "role": "primary-text",
+        "displayName": "Accessible Emerald",
+        "canonical": "#007A54",
+        "description": "Deepened emerald (5.37:1 on #FFFFFF) dedicated to light-mode github-readme-stats titles where graphic emerald (#009B6B, 3.56:1) is restricted to graphical strokes.",
+        "tonalRamp": [
+          "#082318",
+          "#04402B",
+          "#036243",
+          "#1B855F",
+          "#46A77E",
+          "#7CC7A4",
+          "#B4E0CA",
+          "#E3F8ED"
+        ]
+      },
+      "secondary-cobalt": {
+        "role": "secondary",
+        "displayName": "Tozai Cobalt",
+        "canonical": "#0074BE",
+        "description": "Secondary transit pigment (4.95:1 on #FFFFFF) for OL-02 ApplePickupTracker roundels, route segments, platform fascia, track motifs, and light-mode stats icons.",
+        "tonalRamp": [
+          "#061E33",
+          "#003860",
+          "#00568F",
+          "#0576C0",
+          "#3A98E5",
+          "#73BBFB",
+          "#B1D9FF",
+          "#E7F3FF"
+        ]
+      },
+      "tertiary-violet": {
+        "role": "tertiary",
+        "displayName": "Hanzomon Violet",
+        "canonical": "#7A49E0",
+        "description": "Tertiary transit pigment (5.44:1 on #FFFFFF) assigned to OL-03 react-micro-interactions roundels, route segments, platform fascia, and toggle switch motifs.",
+        "tonalRamp": [
+          "#1F133D",
+          "#3B1F72",
+          "#5B31AC",
+          "#7B4AE1",
+          "#9973FF",
+          "#B7A4FF",
+          "#D5CCFF",
+          "#F2F0FF"
+        ]
+      },
+      "accent-vermilion": {
+        "role": "accent",
+        "displayName": "Marunouchi Vermilion",
+        "canonical": "#E4522C",
+        "description": "High-visibility accent (3.79:1 graphical on #FFFFFF) reserved strictly for graphic marks—OL-04 Claude Skills roundels, route end arrows, matrix motifs, and the header vector star.",
+        "tonalRamp": [
+          "#360E05",
+          "#641300",
+          "#952300",
+          "#C73606",
+          "#EE5C36",
+          "#FF9276",
+          "#FFC4B5",
+          "#FFEDE9"
+        ]
+      },
+      "neutral-ground": {
+        "role": "neutral",
+        "displayName": "Porcelain Enamel Ground",
+        "canonical": "#F6F5F0",
+        "description": "Warm off-white enamel base for the header upper nameplate fascia, flagship schematic container, and light-mode transfer stop chips.",
+        "tonalRamp": [
+          "#1D1D1C",
+          "#363533",
+          "#53534F",
+          "#72726D",
+          "#93928E",
+          "#B5B4B0",
+          "#D5D4D2",
+          "#F2F2F0"
+        ]
+      },
+      "neutral-surface": {
+        "role": "neutral",
+        "displayName": "Signboard Surface",
+        "canonical": "#FFFFFF",
+        "description": "Crisp pure-white base surface for light-mode SVG cards, roundel interiors, and github-readme-stats frames.",
+        "tonalRamp": [
+          "#1D1D1D",
+          "#353535",
+          "#525252",
+          "#717171",
+          "#929292",
+          "#B4B4B4",
+          "#D4D4D4",
+          "#F2F2F2"
+        ]
+      },
+      "neutral-surface-alt": {
+        "role": "neutral",
+        "displayName": "Recessed Destination Strip",
+        "canonical": "#ECEAE2",
+        "description": "Subtle recessed tonal step reserved for the flagship bay live-URL bar (olivia-loon-box.pages.dev).",
+        "tonalRamp": [
+          "#1D1D1B",
+          "#363532",
+          "#54534D",
+          "#73726B",
+          "#94928B",
+          "#B6B4AE",
+          "#D5D4D0",
+          "#F2F2F0"
+        ]
+      },
+      "neutral-ink": {
+        "role": "neutral",
+        "displayName": "Architectural Sign Black",
+        "canonical": "#14181D",
+        "description": "Primary light-mode ink (17.82:1 on #FFFFFF) for display handles, station headings, roundel numerals, chip labels, and the train silhouette.",
+        "tonalRamp": [
+          "#1C1D1F",
+          "#333639",
+          "#4F5358",
+          "#6D7278",
+          "#8D9399",
+          "#B0B5BA",
+          "#D2D4D8",
+          "#F0F2F4"
+        ]
+      },
+      "neutral-muted": {
+        "role": "neutral",
+        "displayName": "Secondary Slate Ink",
+        "canonical": "#47525E",
+        "description": "Mid-slate (7.97:1 on #FFFFFF) for descriptions, subtitles, Japanese line captions, roundel OL prefixes, and adjacent station arrows.",
+        "tonalRamp": [
+          "#1A1D21",
+          "#30363D",
+          "#4A545E",
+          "#677380",
+          "#8794A1",
+          "#ABB5C1",
+          "#CED5DC",
+          "#EFF2F6"
+        ]
+      },
+      "neutral-faint": {
+        "role": "neutral",
+        "displayName": "Supporting Caption Slate",
+        "canonical": "#5A6572",
+        "description": "Muted slate (5.93:1 on #FFFFFF) for secondary English adjacent names, tagline copy, and route-map station summaries.",
+        "tonalRamp": [
+          "#1A1D21",
+          "#30363D",
+          "#4A535E",
+          "#687380",
+          "#8893A1",
+          "#ABB5C1",
+          "#CFD5DC",
+          "#EFF2F6"
+        ]
+      },
+      "neutral-rule": {
+        "role": "neutral",
+        "displayName": "Enamel Rule Border",
+        "canonical": "#D8D5CC",
+        "description": "Crisp 1.2px-1.5px light-mode structural border framing boards, internal dividers, chips, and stats cards.",
+        "tonalRamp": [
+          "#1E1D1B",
+          "#373531",
+          "#55524C",
+          "#747169",
+          "#95928A",
+          "#B6B4AD",
+          "#D6D4D0",
+          "#F2F2EF"
+        ]
+      },
+      "dark-ground": {
+        "role": "dark-neutral",
+        "displayName": "Architectural Charcoal Ground",
+        "canonical": "#14181D",
+        "description": "Deep matte charcoal ground for the dark-mode header upper fascia, schematic panels, center rail core, and dark-mode transfer chips.",
+        "tonalRamp": [
+          "#1C1D1F",
+          "#333639",
+          "#4F5358",
+          "#6D7278",
+          "#8D9399",
+          "#B0B5BA",
+          "#D2D4D8",
+          "#F0F2F4"
+        ]
+      },
+      "dark-surface": {
+        "role": "dark-neutral",
+        "displayName": "Charcoal Plaque Surface",
+        "canonical": "#1C2229",
+        "description": "Primary dark-mode surface for SVG signboards, roundel interiors, and github-readme-stats containers.",
+        "tonalRamp": [
+          "#1B1D20",
+          "#32363A",
+          "#4D535A",
+          "#6B727B",
+          "#8B939C",
+          "#AEB5BD",
+          "#D1D5D9",
+          "#F0F2F4"
+        ]
+      },
+      "dark-surface-alt": {
+        "role": "dark-neutral",
+        "displayName": "Charcoal Destination Strip",
+        "canonical": "#232A33",
+        "description": "Slightly lifted dark charcoal step for the flagship live-URL readout bar.",
+        "tonalRamp": [
+          "#1B1D20",
+          "#31363C",
+          "#4D535C",
+          "#6A727D",
+          "#8A939E",
+          "#AEB5BE",
+          "#D0D5DB",
+          "#F0F2F5"
+        ]
+      },
+      "dark-ink": {
+        "role": "dark-neutral",
+        "displayName": "Luminous Enamel White Ink",
+        "canonical": "#F4F5F0",
+        "description": "Warm enamel white (14.63:1 on #1C2229) for dark-mode primary titles, station codes, chip labels, and the train silhouette.",
+        "tonalRamp": [
+          "#1D1D1C",
+          "#353633",
+          "#52534F",
+          "#71726E",
+          "#92938E",
+          "#B4B5B1",
+          "#D4D4D2",
+          "#F2F2F1"
+        ]
+      },
+      "dark-muted": {
+        "role": "dark-neutral",
+        "displayName": "Dark Secondary Slate",
+        "canonical": "#B4BEC8",
+        "description": "Cool slate (8.50:1 on #1C2229) for dark-mode card descriptions, roundel prefixes, and adjacent station labels.",
+        "tonalRamp": [
+          "#1B1D20",
+          "#31363B",
+          "#4C535B",
+          "#6A737C",
+          "#8A939D",
+          "#ADB5BD",
+          "#D0D5DA",
+          "#F0F2F5"
+        ]
+      },
+      "dark-faint": {
+        "role": "dark-neutral",
+        "displayName": "Dark Supporting Caption",
+        "canonical": "#8C98A4",
+        "description": "Muted charcoal slate (5.45:1 on #1C2229) for dark-mode lead taglines and route metadata.",
+        "tonalRamp": [
+          "#1A1D20",
+          "#30363C",
+          "#4A545D",
+          "#68737E",
+          "#8894A0",
+          "#ABB6C0",
+          "#CFD5DB",
+          "#EFF2F5"
+        ]
+      },
+      "dark-rule": {
+        "role": "dark-neutral",
+        "displayName": "Charcoal Structural Rule",
+        "canonical": "#2E3742",
+        "description": "Crisp 1.2px-1.5px charcoal rule framing dark-mode signboards, dividers, chips, and stats cards.",
+        "tonalRamp": [
+          "#1A1D21",
+          "#30363D",
+          "#4B535D",
+          "#68737F",
+          "#8993A0",
+          "#ACB5C0",
+          "#CFD5DC",
+          "#EFF2F5"
+        ]
+      },
+      "dark-emerald": {
+        "role": "dark-primary",
+        "displayName": "Dark Mode Emerald Line",
+        "canonical": "#19B885",
+        "description": "Luminance-lifted Chiyoda Emerald (6.29:1 on #1C2229) for dark-mode roundel rings, fascia strips, schematic borders, and stats titles.",
+        "tonalRamp": [
+          "#002417",
+          "#00402B",
+          "#006244",
+          "#00865F",
+          "#00AC7B",
+          "#63CCA0",
+          "#A9E4C8",
+          "#DEFAEC"
+        ]
+      },
+      "dark-cobalt": {
+        "role": "dark-secondary",
+        "displayName": "Dark Mode Cobalt Line",
+        "canonical": "#3898EC",
+        "description": "Elevated cobalt (5.24:1 on #1C2229) for dark-mode OL-02 station components and stats icon accents.",
+        "tonalRamp": [
+          "#051E35",
+          "#003762",
+          "#005592",
+          "#0075C5",
+          "#3797EB",
+          "#73BAFF",
+          "#B3D9FF",
+          "#E8F3FF"
+        ]
+      },
+      "dark-violet": {
+        "role": "dark-tertiary",
+        "displayName": "Dark Mode Violet Line",
+        "canonical": "#9D7AF2",
+        "description": "Brightened violet (4.96:1 on #1C2229) maintaining dark-surface contrast on OL-03 plaques.",
+        "tonalRamp": [
+          "#1F1636",
+          "#3B2666",
+          "#5A3B9A",
+          "#7B56CA",
+          "#9B78F0",
+          "#BAA3FF",
+          "#D7CCFF",
+          "#F2EFFF"
+        ]
+      },
+      "dark-vermilion": {
+        "role": "dark-accent",
+        "displayName": "Dark Mode Vermilion Line",
+        "canonical": "#F06A47",
+        "description": "Softened coral-vermilion (5.23:1 on #1C2229) for dark-mode OL-04 plaques and header star marks.",
+        "tonalRamp": [
+          "#341007",
+          "#611905",
+          "#922706",
+          "#C13F1A",
+          "#E86340",
+          "#FC896B",
+          "#FFC4B5",
+          "#FFEDE9"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Primary @OliviaR13 station nameplate handle in the header board (44px, weight 800)."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Project and terminal headings anchored beside station roundels (24px flagship bay; 22px/20px platform strips; 18.5px footer; 20px Markdown H2)."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Header follow callout (16.5px), route-map station titles (16px/15px), and identity subtitle (15px, weight 600)."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Flagship summary prose (15px at 21px leading), platform strip summaries (15px at 20px leading), bilingual subtitles (14.5px), and chip/route labels (14px-12.5px)."
+      },
+      "label-mono": {
+        "displayName": "Label Mono",
+        "purpose": "Tabular JetBrains Mono reserved strictly for Tokyo Metro double-ring station codes (OL-00..OL-04) and inline Markdown route badges."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "metro-ride",
+        "value": "metroRide 18s cubic-bezier(0.22, 1, 0.36, 1) infinite",
+        "purpose": "Single orchestrated train indicator gliding across OL-01 through OL-04 and returning in the Olivia Line header board; paused cleanly at each station and disabled under prefers-reduced-motion: reduce."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "mobile",
+        "value": "390px"
+      },
+      {
+        "name": "readme-column",
+        "value": "640px"
+      },
+      {
+        "name": "desktop",
+        "value": "896px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Station Board Header",
+      "kind": "nav",
+      "refersTo": "station-board",
+      "description": "Primary 640x344 enamel station signboard uniting the OL-00 OliviaR13 nameplate fascia and the 4-station Olivia Line schematic route map.",
+      "html": "<a class=\"ds-station-board\" href=\"https://github.com/OliviaR13\">\n  <div class=\"ds-board-top-band\"></div>\n  <div class=\"ds-board-fascia\">\n    <div class=\"ds-adjacent-bar\">\n      <span class=\"ds-adj-item\">\n        <svg width=\"10\" height=\"12\" viewBox=\"0 0 10 12\" fill=\"none\" aria-hidden=\"true\"><path d=\"M8 1L2 6L8 11\" stroke=\"#47525E\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>\n        <span>渋谷 <span class=\"ds-adj-en\">Shibuya</span></span>\n      </span>\n      <span class=\"ds-adj-item\">\n        <span><span class=\"ds-adj-en\">Akihabara</span> 秋葉原</span>\n        <svg width=\"10\" height=\"12\" viewBox=\"0 0 10 12\" fill=\"none\" aria-hidden=\"true\"><path d=\"M2 1L8 6L2 11\" stroke=\"#47525E\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>\n      </span>\n    </div>\n    <div class=\"ds-fascia-main\">\n      <div class=\"ds-fascia-id\">\n        <span class=\"ds-roundel-lg\"><span class=\"ds-r-line\">OL</span><span class=\"ds-r-code\">00</span></span>\n        <div class=\"ds-id-copy\">\n          <span class=\"ds-handle\">OliviaR13</span>\n          <span class=\"ds-sub\">Independent Developer · Tokyo · 東京</span>\n          <span class=\"ds-lead\">Software, product design &amp; everyday technology.</span>\n        </div>\n      </div>\n      <div class=\"ds-fascia-action\">\n        <span class=\"ds-action-title\">\n          <svg width=\"15\" height=\"15\" viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><polygon points=\"8,0.5 9.9,5.4 15.1,5.7 11.1,9 12.4,14.1 8,11.3 3.6,14.1 4.9,9 0.9,5.7 6.1,5.4\" fill=\"#E4522C\"/></svg>\n          Follow @OliviaR13\n        </span>\n        <span class=\"ds-action-sub\">Web · iOS · Motion · AI</span>\n      </div>\n    </div>\n  </div>\n  <div class=\"ds-four-band\">\n    <span style=\"background:#009B6B\"></span>\n    <span style=\"background:#0074BE\"></span>\n    <span style=\"background:#7A49E0\"></span>\n    <span style=\"background:#E4522C\"></span>\n  </div>\n  <div class=\"ds-route-deck\">\n    <div class=\"ds-route-meta\">\n      <span>OLIVIA LINE · <span class=\"ds-route-ja\">路線図</span></span>\n      <span class=\"ds-route-count\">4 Stations · Web / iOS / Motion / AI</span>\n    </div>\n    <div class=\"ds-track-row\">\n      <div class=\"ds-track-line\"><span style=\"background:#009B6B\"></span><span style=\"background:#0074BE\"></span><span style=\"background:#7A49E0\"></span><span style=\"background:#E4522C\"></span></div>\n      <span class=\"ds-node\" style=\"border-color:#009B6B\"><span>OL</span><strong>01</strong></span>\n      <span class=\"ds-node\" style=\"border-color:#0074BE\"><span>OL</span><strong>02</strong></span>\n      <span class=\"ds-node\" style=\"border-color:#7A49E0\"><span>OL</span><strong>03</strong></span>\n      <span class=\"ds-node\" style=\"border-color:#E4522C\"><span>OL</span><strong>04</strong></span>\n    </div>\n  </div>\n</a>",
+      "css": ".ds-station-board { display: block; width: 100%; max-width: 640px; background: #FFFFFF; color: #14181D; border: 1.5px solid #D8D5CC; border-radius: 8px; overflow: hidden; text-decoration: none; font-family: 'Schibsted Grotesk', 'Hiragino Kaku Gothic ProN', 'Noto Sans CJK JP', 'Noto Sans JP', 'Helvetica Neue', Arial, sans-serif; box-sizing: border-box; transition: border-color 0.16s ease; }\n.ds-station-board:hover { border-color: #009B6B; }\n.ds-station-board:focus-visible { outline: 2px solid #0074BE; outline-offset: 2px; }\n.ds-station-board:active { background: #F6F5F0; }\n.ds-board-top-band { height: 8px; background: #009B6B; }\n.ds-board-fascia { background: #F6F5F0; padding: 14px 24px 16px; }\n.ds-adjacent-bar { display: flex; justify-content: space-between; align-items: center; font-size: 14.5px; font-weight: 600; color: #47525E; margin-bottom: 12px; }\n.ds-adj-item { display: inline-flex; align-items: center; gap: 6px; }\n.ds-adj-en { font-weight: 500; color: #5A6572; }\n.ds-fascia-main { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; }\n.ds-fascia-id { display: flex; align-items: center; gap: 14px; }\n.ds-roundel-lg { width: 50px; height: 50px; border-radius: 9999px; background: #FFFFFF; border: 6px solid #009B6B; box-sizing: border-box; display: inline-flex; flex-direction: column; align-items: center; justify-content: center; flex-shrink: 0; font-family: 'JetBrains Mono', ui-monospace, monospace; font-variant-numeric: tabular-nums; line-height: 1; }\n.ds-r-line { font-size: 11px; font-weight: 700; color: #47525E; letter-spacing: 0.4px; }\n.ds-r-code { font-size: 16px; font-weight: 700; color: #14181D; }\n.ds-id-copy { display: flex; flex-direction: column; gap: 2px; }\n.ds-handle { font-size: clamp(28px, 6vw, 44px); font-weight: 800; letter-spacing: -0.025em; line-height: 1.05; color: #14181D; }\n.ds-sub { font-size: 15px; font-weight: 600; color: #47525E; }\n.ds-lead { font-size: 14.5px; font-weight: 400; color: #5A6572; }\n.ds-fascia-action { border-left: 1.2px solid #D8D5CC; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; }\n.ds-action-title { display: inline-flex; align-items: center; gap: 6px; font-size: 16.5px; font-weight: 700; color: #14181D; }\n.ds-action-sub { font-size: 14.5px; font-weight: 500; color: #47525E; }\n.ds-four-band { display: grid; grid-template-columns: repeat(4, 1fr); height: 6px; }\n.ds-route-deck { padding: 14px 24px 18px; background: #FFFFFF; }\n.ds-route-meta { display: flex; justify-content: space-between; font-size: 14px; font-weight: 700; color: #47525E; margin-bottom: 14px; }\n.ds-route-ja, .ds-route-count { font-weight: 500; color: #5A6572; }\n.ds-track-row { position: relative; display: flex; justify-content: space-between; align-items: center; padding: 0 10px; }\n.ds-track-line { position: absolute; left: 12px; right: 12px; height: 7.5px; border-radius: 9999px; overflow: hidden; display: grid; grid-template-columns: repeat(4, 1fr); }\n.ds-node { position: relative; z-index: 1; width: 40px; height: 40px; border-radius: 9999px; background: #FFFFFF; border: 5px solid #009B6B; box-sizing: border-box; display: inline-flex; flex-direction: column; align-items: center; justify-content: center; font-family: 'JetBrains Mono', ui-monospace, monospace; font-variant-numeric: tabular-nums; line-height: 1; }\n.ds-node span { font-size: 8px; font-weight: 700; color: #47525E; }\n.ds-node strong { font-size: 12px; font-weight: 700; color: #14181D; }"
+    },
+    {
+      "name": "Flagship Terminus Bay",
+      "kind": "card",
+      "refersTo": "flagship-bay",
+      "description": "Asymmetric 640x224 split-schematic project bay anchoring OL-01 MyLoon with a 4-line max summary, 28px transfer chips, 196x118 schematic, and 196x36 destination strip.",
+      "html": "<a class=\"ds-flagship-bay\" href=\"https://github.com/OliviaR13/MyLoon\">\n  <div class=\"ds-bay-fascia\"></div>\n  <div class=\"ds-bay-body\">\n    <div class=\"ds-bay-left\">\n      <div class=\"ds-bay-head\">\n        <span class=\"ds-bay-roundel\"><span class=\"ds-br-line\">OL</span><span class=\"ds-br-code\">01</span></span>\n        <div>\n          <div class=\"ds-bay-title\">MyLoon</div>\n          <div class=\"ds-bay-sub\">プラグイン発見 · Product &amp; Web</div>\n        </div>\n      </div>\n      <p class=\"ds-bay-desc\">A curated Loon plugin discovery platform and one-click install box. Browse, search, save, and install plugins through a clean web experience.</p>\n      <div class=\"ds-bay-tags\">\n        <span class=\"ds-bay-chip\"><svg width=\"7\" height=\"7\" viewBox=\"0 0 8 8\" aria-hidden=\"true\"><circle cx=\"4\" cy=\"4\" r=\"3.5\" fill=\"#009B6B\"/></svg>JavaScript</span>\n        <span class=\"ds-bay-chip\"><svg width=\"7\" height=\"7\" viewBox=\"0 0 8 8\" aria-hidden=\"true\"><circle cx=\"4\" cy=\"4\" r=\"3.5\" fill=\"#009B6B\"/></svg>Cloudflare Pages</span>\n        <span class=\"ds-bay-chip\"><svg width=\"7\" height=\"7\" viewBox=\"0 0 8 8\" aria-hidden=\"true\"><circle cx=\"4\" cy=\"4\" r=\"3.5\" fill=\"#009B6B\"/></svg>Web</span>\n      </div>\n    </div>\n    <div class=\"ds-bay-right\">\n      <svg width=\"196\" height=\"118\" viewBox=\"0 0 196 118\" fill=\"none\" aria-hidden=\"true\">\n        <rect x=\"0.6\" y=\"0.6\" width=\"194.8\" height=\"116.8\" rx=\"5.4\" fill=\"#F6F5F0\" stroke=\"#D8D5CC\" stroke-width=\"1.2\"/>\n        <rect x=\"14\" y=\"16\" width=\"50\" height=\"24\" rx=\"4\" fill=\"#FFFFFF\" stroke=\"#009B6B\" stroke-width=\"1.6\"/>\n        <rect x=\"73\" y=\"16\" width=\"50\" height=\"24\" rx=\"4\" fill=\"#FFFFFF\" stroke=\"#009B6B\" stroke-width=\"1.6\"/>\n        <rect x=\"132\" y=\"16\" width=\"50\" height=\"24\" rx=\"4\" fill=\"#FFFFFF\" stroke=\"#D8D5CC\" stroke-width=\"1.4\"/>\n        <path d=\"M39 40V54H98M98 40V68\" stroke=\"#009B6B\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n        <rect x=\"10\" y=\"68\" width=\"176\" height=\"34\" rx=\"5\" fill=\"#E6F5EF\" stroke=\"#009B6B\" stroke-width=\"1.8\"/>\n        <circle cx=\"23\" cy=\"85\" r=\"4\" fill=\"#009B6B\"/>\n        <text x=\"33\" y=\"89.5\" font-family=\"Schibsted Grotesk, sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#14181D\">One-Click Install Box</text>\n      </svg>\n      <div class=\"ds-bay-dest\">\n        <svg width=\"8\" height=\"8\" viewBox=\"0 0 8 8\" aria-hidden=\"true\"><circle cx=\"4\" cy=\"4\" r=\"3.8\" fill=\"#009B6B\"/></svg>\n        <span>olivia-loon-box.pages.dev</span>\n      </div>\n    </div>\n  </div>\n</a>",
+      "css": ".ds-flagship-bay { display: block; width: 100%; max-width: 640px; background: #FFFFFF; color: #14181D; border: 1.5px solid #D8D5CC; border-radius: 8px; overflow: hidden; text-decoration: none; font-family: 'Schibsted Grotesk', 'Hiragino Kaku Gothic ProN', 'Noto Sans CJK JP', 'Noto Sans JP', 'Helvetica Neue', Arial, sans-serif; box-sizing: border-box; transition: border-color 0.16s ease, background 0.16s ease; }\n.ds-flagship-bay:hover { border-color: #009B6B; }\n.ds-flagship-bay:focus-visible { outline: 2px solid #0074BE; outline-offset: 2px; }\n.ds-flagship-bay:active { background: #F6F5F0; }\n.ds-bay-fascia { height: 6px; background: #009B6B; }\n.ds-bay-body { display: flex; flex-wrap: wrap; gap: 16px; padding: 20px 24px; align-items: stretch; }\n.ds-bay-left { flex: 1 1 280px; display: flex; flex-direction: column; gap: 12px; }\n.ds-bay-head { display: flex; align-items: center; gap: 12px; }\n.ds-bay-roundel { width: 42px; height: 42px; border-radius: 9999px; background: #FFFFFF; border: 5px solid #009B6B; box-sizing: border-box; display: inline-flex; flex-direction: column; align-items: center; justify-content: center; flex-shrink: 0; font-family: 'JetBrains Mono', ui-monospace, monospace; font-variant-numeric: tabular-nums; line-height: 1; }\n.ds-br-line { font-size: 9px; font-weight: 700; color: #47525E; }\n.ds-br-code { font-size: 13px; font-weight: 700; color: #14181D; }\n.ds-bay-title { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; color: #14181D; }\n.ds-bay-sub { font-size: 14.5px; font-weight: 500; color: #47525E; }\n.ds-bay-desc { margin: 0; font-size: 15px; line-height: 1.4; color: #47525E; }\n.ds-bay-tags { display: flex; flex-wrap: wrap; gap: 8px; }\n.ds-bay-chip { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px; border-radius: 4px; background: #F6F5F0; border: 1.2px solid #D8D5CC; font-size: 14px; font-weight: 600; color: #14181D; box-sizing: border-box; }\n.ds-bay-right { border-left: 1.2px solid #D8D5CC; padding-left: 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }\n.ds-bay-dest { width: 196px; height: 36px; padding: 0 10px; border-radius: 5px; background: #ECEAE2; border: 1.2px solid #D8D5CC; display: flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 600; color: #14181D; box-sizing: border-box; }"
+    },
+    {
+      "name": "Platform Timetable Strip",
+      "kind": "card",
+      "refersTo": "platform-strip",
+      "description": "Compact 640x184 horizontal project strip for OL-02..OL-04 pairing left roundel, stacked title/subtitle, 3-line summary, and single-row 26px chips with a right motif bay.",
+      "html": "<a class=\"ds-platform-strip\" href=\"https://github.com/OliviaR13/ApplePickupTracker\">\n  <div class=\"ds-strip-fascia\"></div>\n  <div class=\"ds-strip-body\">\n    <span class=\"ds-strip-roundel\"><span class=\"ds-sr-line\">OL</span><span class=\"ds-sr-code\">02</span></span>\n    <div class=\"ds-strip-main\">\n      <div class=\"ds-strip-title\">ApplePickupTracker</div>\n      <div class=\"ds-strip-sub\">ストア受取追跡 · iOS App</div>\n      <p class=\"ds-strip-desc\">An iOS companion for Apple Store pickup orders, bringing order updates into a native experience with system-level integrations.</p>\n      <div class=\"ds-strip-chips\">\n        <span class=\"ds-strip-chip\"><svg width=\"7\" height=\"7\" viewBox=\"0 0 7 7\" aria-hidden=\"true\"><circle cx=\"3.5\" cy=\"3.5\" r=\"3.2\" fill=\"#0074BE\"/></svg>Swift</span>\n        <span class=\"ds-strip-chip\"><svg width=\"7\" height=\"7\" viewBox=\"0 0 7 7\" aria-hidden=\"true\"><circle cx=\"3.5\" cy=\"3.5\" r=\"3.2\" fill=\"#0074BE\"/></svg>SwiftUI</span>\n        <span class=\"ds-strip-chip\"><svg width=\"7\" height=\"7\" viewBox=\"0 0 7 7\" aria-hidden=\"true\"><circle cx=\"3.5\" cy=\"3.5\" r=\"3.2\" fill=\"#0074BE\"/></svg>iOS</span>\n      </div>\n    </div>\n    <div class=\"ds-strip-bay\">\n      <svg width=\"112\" height=\"49\" viewBox=\"0 0 100 44\" fill=\"none\" aria-hidden=\"true\">\n        <path d=\"M8 22H92\" stroke=\"#D8D5CC\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n        <path d=\"M8 22H62\" stroke=\"#0074BE\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n        <circle cx=\"12\" cy=\"22\" r=\"5.5\" fill=\"#0074BE\"/>\n        <circle cx=\"50\" cy=\"22\" r=\"5.5\" fill=\"#0074BE\"/>\n        <circle cx=\"88\" cy=\"22\" r=\"5.5\" fill=\"#FFFFFF\" stroke=\"#D8D5CC\" stroke-width=\"2.4\"/>\n      </svg>\n    </div>\n  </div>\n</a>",
+      "css": ".ds-platform-strip { display: block; width: 100%; max-width: 640px; background: #FFFFFF; color: #14181D; border: 1.5px solid #D8D5CC; border-radius: 8px; overflow: hidden; text-decoration: none; font-family: 'Schibsted Grotesk', 'Hiragino Kaku Gothic ProN', 'Noto Sans CJK JP', 'Noto Sans JP', 'Helvetica Neue', Arial, sans-serif; box-sizing: border-box; transition: border-color 0.16s ease, background 0.16s ease; }\n.ds-platform-strip:hover { border-color: #0074BE; }\n.ds-platform-strip:focus-visible { outline: 2px solid #0074BE; outline-offset: 2px; }\n.ds-platform-strip:active { background: #F6F5F0; }\n.ds-strip-fascia { height: 5px; background: #0074BE; }\n.ds-strip-body { display: flex; flex-wrap: wrap; align-items: stretch; gap: 14px; padding: 20px 23px; }\n.ds-strip-roundel { width: 42px; height: 42px; margin-top: 4px; border-radius: 9999px; background: #FFFFFF; border: 5px solid #0074BE; box-sizing: border-box; display: inline-flex; flex-direction: column; align-items: center; justify-content: center; flex-shrink: 0; font-family: 'JetBrains Mono', ui-monospace, monospace; font-variant-numeric: tabular-nums; line-height: 1; }\n.ds-sr-line { font-size: 9px; font-weight: 700; color: #47525E; }\n.ds-sr-code { font-size: 13px; font-weight: 700; color: #14181D; }\n.ds-strip-main { flex: 1 1 280px; display: flex; flex-direction: column; gap: 6px; }\n.ds-strip-title { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; color: #14181D; }\n.ds-strip-sub { font-size: 14.5px; font-weight: 500; color: #47525E; }\n.ds-strip-desc { margin: 4px 0 8px; font-size: 15px; line-height: 1.33; color: #47525E; }\n.ds-strip-chips { display: flex; flex-wrap: wrap; gap: 8px; }\n.ds-strip-chip { display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 9px; border-radius: 4px; background: #F6F5F0; border: 1.2px solid #D8D5CC; font-size: 13.5px; font-weight: 600; color: #14181D; box-sizing: border-box; }\n.ds-strip-bay { border-left: 1.2px solid #D8D5CC; padding-left: 18px; display: flex; align-items: center; justify-content: center; }"
+    },
+    {
+      "name": "Transfer Stop Chip",
+      "kind": "chip",
+      "refersTo": "transfer-chip",
+      "description": "Rounded-square 4px technology tag (28px flagship / 26px strip) pairing a circular line-color dot with crisp Schibsted Grotesk 600-weight ink copy.",
+      "html": "<button type=\"button\" class=\"ds-transfer-chip\">\n  <svg width=\"7\" height=\"7\" viewBox=\"0 0 8 8\" aria-hidden=\"true\"><circle cx=\"4\" cy=\"4\" r=\"3.5\" fill=\"#009B6B\"/></svg>\n  <span>Cloudflare Pages</span>\n</button>",
+      "css": ".ds-transfer-chip { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 4px 10px; border-radius: 4px; background: #F6F5F0; border: 1.2px solid #D8D5CC; color: #14181D; font-family: 'Schibsted Grotesk', 'Hiragino Kaku Gothic ProN', 'Noto Sans CJK JP', 'Noto Sans JP', 'Helvetica Neue', Arial, sans-serif; font-size: 14px; font-weight: 600; line-height: 1; cursor: pointer; box-sizing: border-box; transition: border-color 0.14s ease, background 0.14s ease; }\n.ds-transfer-chip:hover { border-color: #009B6B; }\n.ds-transfer-chip:focus-visible { outline: 2px solid #0074BE; outline-offset: 2px; }\n.ds-transfer-chip:active { background: #ECEAE2; }"
+    },
+    {
+      "name": "Station Roundel",
+      "kind": "custom",
+      "refersTo": "station-roundel",
+      "description": "Double-ring Tokyo Metro circular badge (42px bay/strip, 40px route node, 50px OL-00) displaying OL prefix over tabular JetBrains Mono station digits.",
+      "html": "<button type=\"button\" class=\"ds-station-roundel\" aria-label=\"Station OL-03\">\n  <span class=\"ds-roundel-prefix\">OL</span>\n  <span class=\"ds-roundel-num\">03</span>\n</button>",
+      "css": ".ds-station-roundel { width: 42px; height: 42px; padding: 0; border-radius: 9999px; background: #FFFFFF; border: 5px solid #7A49E0; color: #14181D; display: inline-flex; flex-direction: column; align-items: center; justify-content: center; font-family: 'JetBrains Mono', ui-monospace, monospace; font-variant-numeric: tabular-nums; line-height: 1; cursor: pointer; box-sizing: border-box; transition: border-color 0.14s ease, background 0.14s ease; }\n.ds-station-roundel:hover { border-color: #5B31AC; background: #F6F5F0; }\n.ds-station-roundel:focus-visible { outline: 2px solid #0074BE; outline-offset: 3px; }\n.ds-station-roundel:active { background: #ECEAE2; }\n.ds-roundel-prefix { font-size: 9px; font-weight: 700; letter-spacing: 0.03em; color: #47525E; }\n.ds-roundel-num { font-size: 13px; font-weight: 700; color: #14181D; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Tokyo Metro Enamel Route Board",
+    "overview": "The `@OliviaR13` profile system renders GitHub profile assets as architectural Tokyo Metro station signage: crisp porcelain enamel in light mode and matte charcoal plaques in dark mode, linked along a unified `OL` (Olivia Line) transit spine. Identity and shipped software appear inside one schematic diagram rather than scattered decorative badges.\n\nSurface hierarchy comes from flat silkscreened line pigments, calibrated `1.2px–1.5px` structural rules, double-ring station roundels (`OL-00` through `OL-04`), and asymmetric `640px` bay proportions. Dark-neon glowing orbs, soft drop shadows, gradient text, vertical accent sidebars, and uniform icon-card grids are explicitly rejected across every board and Markdown container.",
+    "keyCharacteristics": [
+      "Dual-polarity porcelain (`#F6F5F0` / `#FFFFFF`) and charcoal (`#14181D` / `#1C2229`) enamel planes synchronized via `<picture>` and `prefers-color-scheme`.",
+      "Four silkscreened transit line pigments—Chiyoda Emerald, Tozai Cobalt, Hanzomon Violet, and Marunouchi Vermilion—with elevated dark-mode counterparts.",
+      "Double-ring circular station roundels (`OL-00`–`OL-04`) using tabular `JetBrains Mono` strictly for station codes, paired with `Schibsted Grotesk` plus CJK fallbacks everywhere else.",
+      "Fixed `640px` SVG architecture dividing an asymmetric `224px` flagship bay from `184px` platform timetable strips and a `96px` four-line terminal footer.",
+      "Single calm horizontal `metroRide` train animation (`18s`) honoring `prefers-reduced-motion: reduce`."
+    ],
+    "rules": [
+      {
+        "name": "The Silkscreened Line Rule",
+        "body": "Every station board and project bay owns exactly one Tokyo Metro line pigment across its roundel ring, route segment, top fascia band, and schematic motif (`#009B6B`/`#19B885` for `OL-00` and `OL-01`, `#0074BE`/`#3898EC` for `OL-02`, `#7A49E0`/`#9D7AF2` for `OL-03`, and `#E4522C`/`#F06A47` for `OL-04`), never mixing accent colors inside a single station plaque.",
+        "section": "colors"
+      },
+      {
+        "name": "The Porcelain & Charcoal Polarity Rule",
+        "body": "Light surfaces maintain architectural ink (`#14181D`) on porcelain (`#F6F5F0`/`#FFFFFF`) while dark surfaces switch to luminous white (`#F4F5F0`) on charcoal (`#14181D`/`#1C2229`) with lifted line pigments so text meets `≥4.9:1` contrast and light stats titles step down to Accessible Emerald (`#007A54`).",
+        "section": "colors"
+      },
+      {
+        "name": "The Station-Code-Only Mono Rule",
+        "body": "Restrict `JetBrains Mono` (`tabular-nums`) exclusively to Tokyo Metro station codes (`OL-00`–`OL-04`) inside roundels and inline Markdown route badges; titles, prose summaries, live URLs, and technology tags stay in `Schibsted Grotesk`.",
+        "section": "typography"
+      },
+      {
+        "name": "The Single-Board Asymmetric Rhythm Rule",
+        "body": "Anchor the primary flagship work (`OL-01`) inside a taller split-schematic bay (`224px`) while compacting subsequent works (`OL-02`–`OL-04`) into `184px` horizontal timetable strips with dedicated right-hand vector motifs—never flatten distinct hierarchy tiers into an equal-sized card grid.",
+        "section": "layout"
+      },
+      {
+        "name": "The Zero-Shadow Enamel Plane Rule",
+        "body": "Separate foreground plaques from background grounds solely through `1.2px–1.5px` solid structural borders and calibrated surface-to-ground tonal shifts—never introduce `box-shadow` blur, translucent halos, or nested drop-shadow cards.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Top-Fascia-Not-Sidebar Rule",
+        "body": "Signal station line identity exclusively through horizontal top transit fascia bands (`5px–8px` clipped to `8px` corners) and circular double-ring roundels—never place vertical colored accent stripes along a left box edge.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "**Do** generate all profile SVGs strictly from `scripts/build-assets.mjs` (`npm run build`) so light (`#F6F5F0` / `#FFFFFF`) and dark (`#14181D` / `#1C2229`) assets share exact `640px` tokens, coordinates, and embedded base64 WOFF2 fonts.",
+      "**Do** pair every SVG with GitHub `<picture>` `prefers-color-scheme` sources, descriptive `alt` text, and real clickable Markdown links outside `<img>`.",
+      "**Do** assign each project exactly one Tokyo Metro line pigment (`#009B6B`/`#19B885`, `#0074BE`/`#3898EC`, `#7A49E0`/`#9D7AF2`, `#E4522C`/`#F06A47`) across its roundel, top fascia strip, schematic diagram, and chip dots.",
+      "**Do** use Accessible Emerald (`#007A54`) for light-mode `github-readme-stats` titles to preserve `5.37:1` text contrast while retaining Chiyoda Emerald (`#009B6B`) for graphical lines and roundel strokes.",
+      "**Do** wrap all SVG keyframe motion (`metroRide`) in `@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }` and limit motion to the single train indicator.",
+      "**Do** reserve `JetBrains Mono` strictly for station codes (`OL-00`–`OL-04`) and route badges while keeping headings, descriptions, URLs, and tags in `Schibsted Grotesk`."
+    ],
+    "donts": [
+      "**Don't** introduce blurred `box-shadow` elevations, glowing dark-neon orbs, or gradient fills anywhere on boards, chips, or stats frames—containment comes solely from `1.2px–1.5px` structural rules and tonal planes.",
+      "**Don't** place vertical colored accent stripes down the left side of a rounded card; line color belongs strictly on full-width top fascia bands (`5px–8px`) and circular roundels.",
+      "**Don't** substitute Unicode emoji or star characters (`★`) for vector geometry—always draw icons with crisp SVG paths or `vectorStar` polygons.",
+      "**Don't** arrange `OL-01` through `OL-04` in an equal-height card grid or nest bordered cards inside other cards; keep the `224px` split-schematic flagship bay distinct from `184px` timetable strips.",
+      "**Don't** set general UI copy or labels below `12px` (the `8px`–`11px` `OL` glyph inside circular roundels is specialized badge geometry, not a body or label scale).",
+      "**Don't** link external font stylesheets or inline clickable `<a href>` elements inside README SVGs, since GitHub renders them inside `<img>` sandboxes."
+    ]
+  }
+}
